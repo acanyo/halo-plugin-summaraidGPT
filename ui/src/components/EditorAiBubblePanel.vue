@@ -1,7 +1,8 @@
 <template>
   <div
     ref="panelRef"
-    class=":uno: flex w-[396px] flex-col gap-2.5 rounded-[22px] border border-[rgba(0,0,0,0.06)] bg-[rgba(250,250,252,0.88)] p-3 font-sans shadow-2xl backdrop-blur-2xl backdrop-saturate-150"
+    data-summaraid-ui
+    class=":uno: flex w-[396px] flex-col gap-2.5 rounded-2xl border border-border bg-surface-elevated/95 p-3 font-sans text-foreground shadow-2xl backdrop-blur-2xl backdrop-saturate-150"
     :class="expandDirection === 'up' ? ':uno: -translate-y-[calc(100%+58px)]' : ''"
     :style="{ '--panel-max-height': `${panelMaxHeight}px` }"
     @click.stop
@@ -9,38 +10,38 @@
     <div class=":uno: flex items-center justify-between gap-3">
       <div class=":uno: flex flex-col gap-[3px]">
         <div
-          class=":uno: w-fit rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-blue-600"
+          class=":uno: w-fit rounded-full bg-primary-soft px-2.5 py-1 text-[10px] font-semibold text-primary-strong"
         >
           AI 助手
         </div>
-        <div class=":uno: text-xs leading-snug tracking-normal text-black/50">
+        <div class=":uno: text-xs leading-snug tracking-normal text-foreground-muted">
           针对选中文本即时处理
         </div>
       </div>
       <div
         v-if="selectedText"
-        class=":uno: text-xs font-semibold leading-snug tracking-normal text-black/80"
+        class=":uno: text-xs font-semibold leading-snug tracking-normal text-foreground-secondary"
       >
         {{ selectedText.length }} 字
       </div>
     </div>
 
-    <div v-if="selectedText" class=":uno: rounded-2xl bg-[rgba(245,245,247,0.92)] px-3 py-2.5">
-      <div class=":uno: mb-1.5 text-[10px] font-semibold tracking-normal text-black/50">
+    <div v-if="selectedText" class=":uno: rounded-xl bg-surface-subtle px-3 py-2.5">
+      <div class=":uno: mb-1.5 text-[10px] font-semibold tracking-normal text-foreground-muted">
         当前选中
       </div>
-      <div class=":uno: text-xs leading-relaxed tracking-normal text-[#1d1d1f]">
+      <div class=":uno: text-xs leading-relaxed tracking-normal text-foreground">
         {{ selectedPreview }}
       </div>
     </div>
 
     <div
-      class=":uno: flex items-center gap-2 rounded-[20px] border border-[rgba(0,0,0,0.06)] bg-white/72 p-2 shadow-inner"
+      class=":uno: flex items-center gap-2 rounded-xl border border-border bg-surface p-2 shadow-xs"
     >
       <textarea
         ref="instructionInputRef"
         v-model="instruction"
-        class=":uno: min-h-[38px] flex-1 resize-none overflow-y-auto rounded-[14px] border-0 bg-transparent px-2.5 py-2 text-[17px] font-normal leading-relaxed tracking-normal text-[#1d1d1f] outline-none focus:bg-white/40 disabled:cursor-not-allowed"
+        class=":uno: min-h-[38px] flex-1 resize-none overflow-y-auto rounded-lg border-0 bg-transparent px-2.5 py-2 text-sm font-normal leading-relaxed tracking-normal text-foreground outline-none focus:bg-surface-subtle disabled:cursor-not-allowed"
         rows="1"
         :disabled="loading"
         :placeholder="
@@ -50,7 +51,7 @@
         @input="resizeInstructionInput"
       />
       <button
-        class=":uno: h-[38px] min-w-[58px] cursor-pointer rounded-full border-0 bg-blue-600 px-4 text-sm font-normal leading-snug tracking-normal text-white disabled:cursor-not-allowed disabled:opacity-50"
+        class=":uno: h-[38px] min-w-[58px] cursor-pointer rounded-full border-0 bg-primary px-4 text-sm font-normal leading-snug tracking-normal text-primary-foreground hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="loading || !canSend"
         @click="handleSend"
       >
@@ -63,7 +64,7 @@
       <button
         v-for="item in quickActions"
         :key="item.label"
-        class=":uno: cursor-pointer rounded-full border border-black/10 bg-white/75 px-[11px] py-1.5 text-xs leading-snug tracking-normal text-black/80 transition-all duration-200 hover:border-blue-500/25 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+        class=":uno: cursor-pointer rounded-full border border-border bg-surface px-[11px] py-1.5 text-xs leading-snug tracking-normal text-foreground-secondary transition-all duration-200 hover:border-primary/40 hover:bg-primary-soft hover:text-primary-strong disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="loading"
         @click="runQuickAction(item.prompt)"
       >
@@ -74,14 +75,14 @@
     <VAlert
       v-if="errorMessage"
       class=":uno: m-0"
-      type="error"
+      color="danger"
       :title="errorMessage"
       :closable="false"
     />
 
     <div
       v-else-if="loading && !resultText"
-      class=":uno: flex min-h-[108px] max-h-[var(--panel-max-height)] items-center justify-center gap-2 overflow-auto rounded-[18px] border border-black/5 bg-white/70 p-3.5 text-black/50"
+      class=":uno: flex min-h-[108px] max-h-[var(--panel-max-height)] items-center justify-center gap-2 overflow-auto rounded-xl border border-border bg-surface p-3.5 text-foreground-muted"
     >
       <VLoading />
       <span>AI 正在思考...</span>
@@ -89,43 +90,43 @@
 
     <div
       v-else-if="resultText"
-      class=":uno: min-h-[108px] max-h-[var(--panel-max-height)] overflow-auto rounded-[18px] border border-black/5 bg-white/70 p-3.5"
+      class=":uno: min-h-[108px] max-h-[var(--panel-max-height)] overflow-auto rounded-xl border border-border bg-surface p-3.5"
     >
-      <div class=":uno: mb-2 text-[10px] font-semibold tracking-normal text-black/50">处理结果</div>
+      <div class=":uno: mb-2 text-[10px] font-semibold tracking-normal text-foreground-muted">处理结果</div>
       <div
-        class=":uno: whitespace-pre-wrap break-words text-sm leading-snug tracking-normal text-[#1d1d1f]"
+        class=":uno: whitespace-pre-wrap break-words text-sm leading-snug tracking-normal text-foreground"
       >
         {{ resultText }}
         <span
           v-if="loading"
-          class=":uno: ml-0.5 inline-block h-[1em] w-px animate-pulse align-text-bottom bg-current"
+          class="sw-bubble-cursor :uno: ml-0.5 inline-block h-[1em] w-px align-text-bottom bg-current"
         ></span>
       </div>
     </div>
 
     <div
       v-else
-      class=":uno: flex min-h-[108px] max-h-[var(--panel-max-height)] flex-col justify-center gap-1.5 overflow-auto rounded-[18px] border border-black/5 bg-white/70 p-3.5"
+      class=":uno: flex min-h-[108px] max-h-[var(--panel-max-height)] flex-col justify-center gap-1.5 overflow-auto rounded-xl border border-border bg-surface p-3.5"
     >
-      <div class=":uno: text-sm font-semibold leading-snug tracking-normal text-[#1d1d1f]">
+      <div class=":uno: text-sm font-semibold leading-snug tracking-normal text-foreground">
         怎么用更顺手
       </div>
-      <div class=":uno: text-xs leading-relaxed tracking-normal text-black/50">
+      <div class=":uno: text-xs leading-relaxed tracking-normal text-foreground-muted">
         先点一个快捷动作，或者直接输入要求，比如“润色得更口语一点”或“继续写两段”。
       </div>
     </div>
 
     <div
-      class=":uno: sticky bottom-0 flex justify-end gap-2 bg-gradient-to-b from-[rgba(250,250,252,0)] to-[rgba(250,250,252,0.96)] pt-1 backdrop-blur"
+      class=":uno: sticky bottom-0 flex justify-end gap-2 bg-gradient-to-b from-transparent to-[var(--ui-color-surface-elevated)] pt-1 backdrop-blur"
       :class="!resultText ? ':uno: opacity-72' : ''"
     >
-      <VButton size="sm" type="secondary" :disabled="!resultText" @click="copyResult">
+      <VButton size="sm" color="secondary" :disabled="!resultText" @click="copyResult">
         复制
       </VButton>
-      <VButton size="sm" type="secondary" :disabled="!resultText" @click="insertAfter">
+      <VButton size="sm" color="secondary" :disabled="!resultText" @click="insertAfter">
         插到后面
       </VButton>
-      <VButton size="sm" type="primary" :disabled="!resultText" @click="replaceSelection">
+      <VButton size="sm" color="primary" :disabled="!resultText" @click="replaceSelection">
         替换选中内容
       </VButton>
     </div>
@@ -350,3 +351,21 @@ watch(instruction, () => {
   resizeInstructionInput()
 })
 </script>
+
+<style scoped>
+@layer halo-plugins.summaraidGPT {
+  .sw-bubble-cursor {
+    animation: summaraidGPT-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes summaraidGPT-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+}
+</style>

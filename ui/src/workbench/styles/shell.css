@@ -1,3 +1,4 @@
+@layer halo-plugins.summaraidGPT {
 .sw-workbench {
   container: summaraid-workbench / inline-size;
   display: flex;
@@ -202,4 +203,5 @@
   .sw-footer > span:last-child {
     display: none;
   }
+}
 }

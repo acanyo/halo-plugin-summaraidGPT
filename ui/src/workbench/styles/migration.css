@@ -1,3 +1,4 @@
+@layer halo-plugins.summaraidGPT {
 .sw-migration-panel {
   min-width: 0;
   overflow: hidden;
@@ -137,4 +138,5 @@
   .sw-settings-emblem {
     display: none;
   }
+}
 }

@@ -15,6 +15,7 @@ import {
 } from '@/workbench/navigation'
 import RiBrainLine from '~icons/ri/brain-line'
 import FormKitSpeechSettings from '@/components/podcast/FormKitSpeechSettings.vue'
+import '@/workbench/styles/tokens.css'
 import 'uno.css'
 
 export default definePlugin({

@@ -87,7 +87,9 @@ export function useWorkbenchSettings(groupName: MaybeRefOrGetter<SettingGroupId>
       title: '填入内置角色设定',
       description: '将替换当前表单中的角色提示词，保存后生效。',
       confirmText: '填入提示词',
-      onConfirm: () => formNode.value?.input(schemaDefaults(group.value.formSchema)),
+      onConfirm: () => {
+        formNode.value?.input(schemaDefaults(group.value.formSchema))
+      },
     })
   }
 

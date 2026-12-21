@@ -1,3 +1,4 @@
+@layer halo-plugins.summaraidGPT {
 .sw-reading-layout {
   display: grid;
   grid-template-columns: 265px minmax(0, 1fr);
@@ -301,4 +302,5 @@
   .sw-reading-state h2 {
     font-size: 21px;
   }
+}
 }

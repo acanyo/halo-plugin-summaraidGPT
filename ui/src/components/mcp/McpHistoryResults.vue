@@ -52,38 +52,40 @@ function safeUrl(value?: string) {
   </div>
 </template>
 <style scoped>
-.mc-history {
-  width: 100%;
-  font-size: 12px;
-}
-.mc-history details {
-  margin-top: 4px;
-  padding: 10px 12px;
-  border: 1px solid var(--sw-border);
-  border-radius: 8px;
-  background: var(--sw-bg);
-}
-.mc-history summary {
-  cursor: pointer;
-  overflow-wrap: anywhere;
-}
-.mc-history summary span {
-  margin-left: 10px;
-  color: var(--sw-muted);
-}
-.mc-history p {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.mc-history a {
-  display: block;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
-}
-.mc-history pre {
-  max-height: 280px;
-  overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+@layer halo-plugins.summaraidGPT {
+  .mc-history {
+    width: 100%;
+    font-size: 12px;
+  }
+  .mc-history details {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--sw-border);
+    border-radius: 8px;
+    background: var(--sw-bg);
+  }
+  .mc-history summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .mc-history summary span {
+    margin-left: 10px;
+    color: var(--sw-muted);
+  }
+  .mc-history p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .mc-history a {
+    display: block;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+  .mc-history pre {
+    max-height: 280px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }
 </style>

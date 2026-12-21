@@ -155,6 +155,7 @@ const handleOpenDropdown = (visible: boolean) => {
 
 // 手动切换下拉框
 const toggleDropdown = () => {
+  if (disabled) return
   if (!dropdownVisible.value) {
     const postName = checkPostName()
     if (!postName) {
@@ -333,22 +334,20 @@ const checkPostName = () => {
 </script>
 
 <template>
-  <div class=":uno: inline-block">
+  <div class=":uno: inline-block" data-summaraid-ui>
     <VDropdown
-      v-model:visible="dropdownVisible"
-      :disabled="disabled"
-      :triggers="['click']"
-      :auto-close="false"
-      :close-on-content-click="false"
-      @update:visible="handleOpenDropdown"
+      v-model:shown="dropdownVisible"
+      :triggers="[]"
+      :auto-hide="true"
+      @update:shown="handleOpenDropdown"
     >
       <button
         v-tooltip="title"
         :class="{
-          'bg-gray-200 text-black': isActive,
-          'text-gray-600 hover:text-gray-900 hover:bg-gray-100': !isActive,
+          'bg-surface-selected text-foreground': isActive,
+          'text-foreground-muted hover:text-foreground hover:bg-surface-hover': !isActive,
         }"
-        class=":uno: inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border-none bg-transparent p-1.5 transition-colors duration-200 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
+        class=":uno: inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border-none bg-transparent p-1.5 transition-colors duration-200 disabled:cursor-not-allowed disabled:text-foreground-subtle disabled:hover:bg-transparent"
         :disabled="disabled"
         @click="toggleDropdown"
       >
@@ -356,11 +355,15 @@ const checkPostName = () => {
       </button>
 
       <template #popper>
-        <div class=":uno: w-[420px] overflow-hidden max-sm:w-[90vw]" @click.stop>
+        <div
+          data-summaraid-ui
+          class=":uno: w-[420px] overflow-hidden bg-surface text-foreground max-sm:w-[90vw]"
+          @click.stop
+        >
           <!-- 使用说明 -->
           <div class="p-3">
             <VAlert
-              type="info"
+              color="info"
               title="AI智能标签生成"
               description="基于文章内容智能生成相关标签，您可以选择需要的标签应用到文章,建议使用前先保存最新的文章！"
               :closable="false"
@@ -369,14 +372,14 @@ const checkPostName = () => {
           </div>
 
           <!-- 头部操作 -->
-          <div class="px-3 pb-3 border-b border-gray-100">
+          <div class="px-3 pb-3 border-b border-border">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-medium text-gray-900">选择标签</span>
+              <span class="text-sm font-medium text-foreground">选择标签</span>
               <div class="flex items-center space-x-2">
                 <VButton
                   v-if="!loading && tags.length > 0"
                   size="xs"
-                  type="secondary"
+                  color="secondary"
                   @click="handleSelectAll"
                 >
                   {{ isAllSelected ? '取消全选' : '全选' }}
@@ -384,7 +387,7 @@ const checkPostName = () => {
                 <VButton
                   v-if="!loading && tags.length > 0"
                   size="xs"
-                  type="secondary"
+                  color="secondary"
                   @click="handleRefresh"
                 >
                   <template #icon>
@@ -401,14 +404,14 @@ const checkPostName = () => {
             <!-- 加载状态 -->
             <div v-if="loading" class="flex items-center justify-center py-6">
               <VLoading />
-              <span class="text-sm text-gray-500 ml-2">生成中...</span>
+              <span class="text-sm text-foreground-muted ml-2">生成中...</span>
             </div>
 
             <!-- 错误状态 -->
             <div v-else-if="errorMessage" class="p-4 text-center">
-              <VEmpty title="生成失败" :description="errorMessage" class="text-xs">
+              <VEmpty title="生成失败" :message="errorMessage" class="text-xs">
                 <template #actions>
-                  <VButton size="xs" type="primary" @click="handleRefresh"> 重试 </VButton>
+                  <VButton size="xs" color="primary" @click="handleRefresh"> 重试 </VButton>
                 </template>
               </VEmpty>
             </div>
@@ -416,10 +419,10 @@ const checkPostName = () => {
             <!-- 标签列表 -->
             <div v-else-if="tags.length > 0" class="py-2">
               <!-- 统计信息 -->
-              <div class="px-3 py-1.5 mb-2 text-xs text-gray-500 border-b border-gray-100">
+              <div class="px-3 py-1.5 mb-2 text-xs text-foreground-muted border-b border-border">
                 共 {{ tagStats.total }} 个标签：
-                <span class="text-green-600">已有 {{ tagStats.existing }} 个</span>，
-                <span class="text-orange-500">新增 {{ tagStats.new }} 个</span>
+                <span class="text-success-strong">已有 {{ tagStats.existing }} 个</span>，
+                <span class="text-warning-strong">新增 {{ tagStats.new }} 个</span>
               </div>
               <!-- 标签云布局 -->
               <div class="px-3 py-2 grid grid-cols-3 gap-2">
@@ -429,27 +432,27 @@ const checkPostName = () => {
                   class=":uno: inline-flex cursor-pointer select-none items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-center transition-all duration-150"
                   :class="
                     selectedTags.includes(tag.name)
-                      ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-sm'
-                      : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100 hover:border-gray-300'
+                      ? 'bg-primary-soft border-primary text-primary-strong shadow-sm'
+                      : 'bg-surface-subtle border-border text-foreground-secondary hover:bg-surface-muted hover:border-border-strong'
                   "
                   @click="toggleTag(tag.name)"
                 >
                   <span class="text-sm font-medium truncate">{{ tag.name }}</span>
                   <span
                     v-if="tag.isExisting"
-                    class="shrink-0 inline-flex items-center px-1 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700"
+                    class="shrink-0 inline-flex items-center px-1 py-0.5 rounded text-[10px] font-medium bg-success-soft text-success-strong"
                   >
                     已有
                   </span>
                   <span
                     v-else
-                    class="shrink-0 inline-flex items-center px-1 py-0.5 rounded text-[10px] font-medium bg-orange-100 text-orange-700"
+                    class="shrink-0 inline-flex items-center px-1 py-0.5 rounded text-[10px] font-medium bg-warning-soft text-warning-strong"
                   >
                     新增
                   </span>
                   <span
                     v-if="selectedTags.includes(tag.name)"
-                    class="shrink-0 text-blue-500 text-xs"
+                    class="shrink-0 text-primary-strong text-xs"
                   >
                     ✓
                   </span>
@@ -459,21 +462,21 @@ const checkPostName = () => {
 
             <!-- 空状态 -->
             <div v-else class="p-4 text-center">
-              <VEmpty title="暂无标签" description="未能生成标签" class="text-xs">
+              <VEmpty title="暂无标签" message="未能生成标签" class="text-xs">
                 <template #actions>
-                  <VButton size="xs" type="primary" @click="handleRefresh"> 生成标签 </VButton>
+                  <VButton size="xs" color="primary" @click="handleRefresh"> 生成标签 </VButton>
                 </template>
               </VEmpty>
             </div>
           </div>
 
           <!-- 底部操作 -->
-          <div v-if="tags.length > 0 && !loading" class="p-3 border-t border-gray-100">
+          <div v-if="tags.length > 0 && !loading" class="p-3 border-t border-border">
             <div class="flex items-center justify-between">
-              <span class="text-xs text-gray-500"> 已选择 {{ selectedTags.length }} 个标签 </span>
+              <span class="text-xs text-foreground-muted"> 已选择 {{ selectedTags.length }} 个标签 </span>
               <VButton
                 size="xs"
-                type="primary"
+                color="primary"
                 :disabled="selectedTags.length === 0"
                 @click="confirmSelection"
               >

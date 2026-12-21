@@ -66,39 +66,41 @@ watch(
 </template>
 
 <style scoped>
-.sw-lingui-static-preview {
-  display: block;
-  min-width: 0;
-  width: 100%;
-  margin-top: 6px;
-}
-.sw-lingui-preview-label {
-  color: var(--sw-text, #171717);
-  font-size: 12px;
-  font-weight: 600;
-}
-.sw-lingui-preview-status {
-  color: var(--sw-muted, #737373);
-  font-size: 12px;
-  line-height: 1.8;
-}
-.sw-lingui-preview-host {
-  display: block;
-  min-width: 0;
-  width: 100%;
-  max-height: 384px;
-  margin: 8px 0;
-  padding: 16px;
-  overflow: auto;
-  border: 1px solid var(--sw-border, #e5e5e5);
-  border-radius: 8px;
-}
-.sw-lingui-preview-host :deep(lingui-component) {
-  display: block;
-  min-width: 0;
-  width: 100%;
-}
-.sw-lingui-preview-host:empty {
-  display: none;
+@layer halo-plugins.summaraidGPT {
+  .sw-lingui-static-preview {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    margin-top: 6px;
+  }
+  .sw-lingui-preview-label {
+    color: var(--sw-text, var(--ui-color-foreground));
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .sw-lingui-preview-status {
+    color: var(--sw-muted, var(--ui-color-foreground-muted));
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .sw-lingui-preview-host {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    max-height: 384px;
+    margin: 8px 0;
+    padding: 16px;
+    overflow: auto;
+    border: 1px solid var(--sw-border, var(--ui-color-border));
+    border-radius: var(--ui-radius-lg);
+  }
+  .sw-lingui-preview-host :deep(lingui-component) {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .sw-lingui-preview-host:empty {
+    display: none;
+  }
 }
 </style>

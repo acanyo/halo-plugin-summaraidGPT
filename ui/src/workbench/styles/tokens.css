@@ -1,114 +1,141 @@
-/* Same neutral palette and control proportions as plugin-lingui's OAI-style studio. */
-.sw-workbench,
-.sw-workbench-dialog {
-  --sw-bg: #ffffff;
-  --sw-sidebar: #f9f9f9;
-  --sw-subtle: #f4f4f4;
-  --sw-hover: #eeeeee;
-  --sw-text: #0d0d0d;
-  --sw-muted: #646464;
-  --sw-faint: #8f8f8f;
-  --sw-border: #e5e5e5;
-  --sw-accent: #267566;
-  --sw-success-bg: #f0f7f4;
-  --sw-danger: #b42318;
-  --sw-danger-bg: #fff5f4;
-  --sw-radius: 12px;
-  --sw-control-radius: 10px;
-  color: var(--sw-text);
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-}
+/* Map Halo 2.28 design tokens and Wind4 scoped variables inside plugin theme layer. */
+@layer halo-plugins.summaraidGPT.theme {
+  :where([data-summaraid-ui], .sw-workbench, .sw-workbench-dialog) {
+    --spacing: 0.25rem;
+    --font-sans: var(--ui-font-sans);
+    --font-mono: var(--ui-font-mono);
+    --radius-xs: var(--ui-radius-xs);
+    --radius-sm: var(--ui-radius-sm);
+    --radius-DEFAULT: var(--ui-radius);
+    --radius-base: var(--ui-radius);
+    --radius-md: var(--ui-radius-md);
+    --radius-lg: var(--ui-radius-lg);
+    --radius-xl: var(--ui-radius-xl);
+    --radius-2xl: var(--ui-radius-2xl);
+    --radius-3xl: var(--ui-radius-3xl);
+    --text-xs-fontSize: 0.75rem;
+    --text-xs-lineHeight: 1rem;
+    --text-sm-fontSize: 0.875rem;
+    --text-sm-lineHeight: 1.25rem;
+    --text-base-fontSize: 1rem;
+    --text-base-lineHeight: 1.5rem;
+    --text-lg-fontSize: 1.125rem;
+    --text-lg-lineHeight: 1.75rem;
+    --text-xl-fontSize: 1.25rem;
+    --text-xl-lineHeight: 1.75rem;
+    --text-2xl-fontSize: 1.5rem;
+    --text-2xl-lineHeight: 2rem;
+    --fontWeight-normal: 400;
+    --fontWeight-medium: 500;
+    --fontWeight-semibold: 600;
+    --fontWeight-bold: 700;
+    --leading-none: 1;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+    --leading-loose: 2;
+    --tracking-normal: 0em;
+    --default-transition-duration: 150ms;
+    --default-transition-timingFunction: cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
-:where(.dark, [data-theme='dark'], [data-color-scheme='dark'])
-  :is(.sw-workbench, .sw-workbench-dialog) {
-  --sw-bg: #212121;
-  --sw-sidebar: #171717;
-  --sw-subtle: #2f2f2f;
-  --sw-hover: #383838;
-  --sw-text: #ececec;
-  --sw-muted: #a0a0a0;
-  --sw-faint: #898989;
-  --sw-border: #3a3a3a;
-  --sw-accent: #89c7b2;
-  --sw-success-bg: #253a32;
-  --sw-danger: #ff938a;
-  --sw-danger-bg: #3e2827;
-}
-
-.sw-workbench *,
-.sw-workbench-dialog * {
-  box-sizing: border-box;
-}
-.sw-workbench :is(h1, h2, h3, p, dl, dd) {
-  margin: 0;
-}
-.sw-workbench .sw-icon {
-  flex-shrink: 0;
-}
-.sw-workbench :focus-visible,
-.sw-workbench-dialog :focus-visible {
-  outline: 2px solid var(--sw-muted);
-  outline-offset: 3px;
-}
-.sw-workbench .sw-muted {
-  color: var(--sw-muted);
-  font-size: 12px;
-}
-.sw-workbench .sw-eyebrow {
-  color: var(--sw-faint);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.4px;
-}
-.sw-workbench .sw-status-dot {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--sw-faint);
-}
-.sw-workbench .sw-status-dot.is-ready {
-  background: var(--sw-accent);
-}
-.sw-workbench .sw-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 20px;
-  border: 1px solid var(--sw-border);
-  border-radius: 10px;
-  padding: 13px 16px;
-  background: var(--sw-sidebar);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.sw-workbench .sw-notice > .sw-icon {
-  margin-top: 2px;
-}
-.sw-workbench .sw-notice p {
-  color: var(--sw-muted);
-  margin-top: 4px;
-}
-.sw-workbench .sw-notice .sw-text-button {
-  margin-left: auto;
-}
-.sw-workbench .is-spinning {
-  animation: sw-spin 1s linear infinite;
-}
-@keyframes sw-spin {
-  to {
-    transform: rotate(360deg);
+  .sw-workbench,
+  .sw-workbench-dialog {
+    --sw-bg: var(--ui-color-surface);
+    --sw-sidebar: var(--ui-color-surface-subtle);
+    --sw-subtle: var(--ui-color-surface-muted);
+    --sw-hover: var(--ui-color-surface-fill);
+    --sw-text: var(--ui-color-foreground);
+    --sw-muted: var(--ui-color-foreground-muted);
+    --sw-faint: var(--ui-color-foreground-subtle);
+    --sw-border: var(--ui-color-border);
+    --sw-accent: var(--ui-color-primary-strong);
+    --sw-success-bg: var(--ui-color-success-soft);
+    --sw-danger: var(--ui-color-danger-strong);
+    --sw-danger-bg: var(--ui-color-danger-soft);
+    --sw-radius: var(--ui-radius-xl);
+    --sw-control-radius: var(--ui-radius-lg);
+    color: var(--sw-text);
+    font-family: var(--ui-font-sans);
+    font-size: 14px;
+    line-height: 1.5;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+
+@layer halo-plugins.summaraidGPT {
   .sw-workbench *,
   .sw-workbench-dialog * {
-    scroll-behavior: auto !important;
-    transition: none !important;
-    animation: none !important;
+    box-sizing: border-box;
+  }
+  .sw-workbench :is(h1, h2, h3, p, dl, dd) {
+    margin: 0;
+  }
+  .sw-workbench .sw-icon {
+    flex-shrink: 0;
+  }
+  .sw-workbench :focus-visible,
+  .sw-workbench-dialog :focus-visible {
+    outline: 2px solid var(--ui-color-ring);
+    outline-offset: 3px;
+  }
+  .sw-workbench .sw-muted {
+    color: var(--sw-muted);
+    font-size: 12px;
+  }
+  .sw-workbench .sw-eyebrow {
+    color: var(--sw-faint);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+  }
+  .sw-workbench .sw-status-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sw-faint);
+  }
+  .sw-workbench .sw-status-dot.is-ready {
+    background: var(--sw-accent);
+  }
+  .sw-workbench .sw-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--sw-border);
+    border-radius: var(--sw-control-radius);
+    padding: 13px 16px;
+    background: var(--sw-sidebar);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .sw-workbench .sw-notice > .sw-icon {
+    margin-top: 2px;
+  }
+  .sw-workbench .sw-notice p {
+    color: var(--sw-muted);
+    margin-top: 4px;
+  }
+  .sw-workbench .sw-notice .sw-text-button {
+    margin-left: auto;
+  }
+  .sw-workbench .is-spinning {
+    animation: summaraidGPT-spin 1s linear infinite;
+  }
+  @keyframes summaraidGPT-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sw-workbench *,
+    .sw-workbench-dialog * {
+      scroll-behavior: auto !important;
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }

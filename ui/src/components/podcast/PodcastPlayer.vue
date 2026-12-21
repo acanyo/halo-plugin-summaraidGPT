@@ -202,3 +202,19 @@ function failPlayback() {
     </div>
   </section>
 </template>
+
+<style>
+@layer halo-plugins.summaraidGPT {
+  .sw-workbench .podcast-player {
+    --podcast-text: var(--sw-text);
+    --podcast-muted: var(--sw-muted);
+    --podcast-surface: var(--sw-sidebar);
+    --podcast-line: var(--sw-border);
+    --podcast-fill: var(--sw-subtle);
+    --podcast-hover: var(--sw-hover);
+    --podcast-inverse: var(--ui-color-foreground-inverse);
+    --podcast-control: var(--sw-bg);
+    font-family: var(--ui-font-sans);
+  }
+}
+</style>

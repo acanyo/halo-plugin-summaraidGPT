@@ -14,7 +14,7 @@ repositories {
 def luceneTestVersion = providers.gradleProperty('luceneTestVersion').getOrElse('10.5.0')
 
 dependencies {
-    implementation platform('run.halo.tools.platform:plugin:2.25.0')
+    implementation platform('run.halo.tools.platform:plugin:2.28.0')
     compileOnly 'run.halo.app:api'
     compileOnly 'run.halo.aifoundation:api:1.0.0-beta.4'
     // Halo already provides Lucene; bundling it in the plugin breaks Lucene SPI under PF4J.
@@ -83,5 +83,6 @@ tasks.named('generatePluginComponentsIdx') {
 halo {
     debug = true
     suspend = true
-    version = '2.25.0'
+    version = '2.28.0'
+    imageName = 'halohub/halo'
 }

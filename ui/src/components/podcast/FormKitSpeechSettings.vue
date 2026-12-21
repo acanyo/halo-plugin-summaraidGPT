@@ -117,7 +117,7 @@ function changeVoice(field: 'voiceA' | 'voiceB', value: unknown) {
 </script>
 
 <template>
-  <div class="podcast-speech-settings">
+  <div class="podcast-speech-settings" data-summaraid-ui>
     <FormKit
       type="password"
       name="apiKey"
@@ -244,24 +244,26 @@ function changeVoice(field: 'voiceA' | 'voiceB', value: unknown) {
 </template>
 
 <style scoped>
-.podcast-speech-settings {
-  min-width: 0;
-}
-.podcast-speech-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.podcast-speech-note {
-  margin: 0 0 20px;
-  color: var(--sw-muted, #737373);
-  font-size: 12px;
-  line-height: 1.8;
-}
-@media (max-width: 720px) {
+@layer halo-plugins.summaraidGPT {
+  .podcast-speech-settings {
+    min-width: 0;
+  }
   .podcast-speech-pair {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .podcast-speech-note {
+    margin: 0 0 20px;
+    color: var(--sw-muted, var(--ui-color-foreground-muted));
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  @media (max-width: 720px) {
+    .podcast-speech-pair {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
   }
 }
 </style>

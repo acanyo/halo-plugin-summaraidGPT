@@ -1123,15 +1123,15 @@ const taskIsTerminal = (task?: RagIndexTask) => {
 const statusInfo = (state?: string) => {
   switch (state) {
     case 'READY':
-      return { state: 'success' as const, text: '就绪' }
+      return { color: 'success' as const, text: '就绪' }
     case 'INDEXING':
-      return { state: 'warning' as const, text: '索引中' }
+      return { color: 'warning' as const, text: '索引中' }
     case 'ERROR':
-      return { state: 'error' as const, text: '错误' }
+      return { color: 'danger' as const, text: '错误' }
     case 'EMPTY':
-      return { state: 'default' as const, text: '空索引' }
+      return { color: 'default' as const, text: '空索引' }
     default:
-      return { state: 'default' as const, text: '待索引' }
+      return { color: 'default' as const, text: '待索引' }
   }
 }
 
@@ -1383,7 +1383,7 @@ onBeforeUnmount(() => {
     <WorkbenchSectionHeader title="知识库" description="导入站点内容，构建可检索、可引用的知识。">
       <template #actions>
         <VSpace>
-          <VButton type="secondary" :loading="loadingKnowledgeBases" @click="refreshAll">
+          <VButton color="secondary" :loading="loadingKnowledgeBases" @click="refreshAll">
             <template #icon>
               <IconRefreshLine class="h-full w-full" />
             </template>
@@ -1392,7 +1392,7 @@ onBeforeUnmount(() => {
           <VButton
             v-if="canManageRag"
             v-permission="[RAG_MANAGE_PERMISSION]"
-            type="secondary"
+            color="secondary"
             @click="openKnowledgeBaseModal()"
           >
             <template #icon>
@@ -1432,7 +1432,7 @@ onBeforeUnmount(() => {
             <VButton
               v-if="canManageRag"
               v-permission="[RAG_MANAGE_PERMISSION]"
-              type="secondary"
+              color="secondary"
               @click="openKnowledgeBaseModal()"
             >
               <template #icon>
@@ -1471,7 +1471,7 @@ onBeforeUnmount(() => {
                   <VStatusDot
                     v-if="knowledgeBase.metadata.deletionTimestamp"
                     v-tooltip="'删除中'"
-                    state="warning"
+                    color="warning"
                     text="删除中"
                   />
                   <VStatusDot v-else v-bind="statusInfo(knowledgeBase.status?.indexState)" />
@@ -1536,7 +1536,7 @@ onBeforeUnmount(() => {
       class="sw-knowledge-detail-header :uno: flex items-center justify-between gap-4 border-b border-[var(--sw-border)] max-[720px]:flex-col max-[720px]:items-start"
     >
       <div class=":uno: flex min-w-0 items-center gap-3">
-        <VButton size="sm" type="secondary" @click="backToKnowledgeBases">
+        <VButton size="sm" color="secondary" @click="backToKnowledgeBases">
           <template #icon>
             <RiArrowLeftLine class="h-full w-full" />
           </template>
@@ -1595,7 +1595,7 @@ onBeforeUnmount(() => {
         <VButton
           v-if="canManageRag"
           v-permission="[RAG_MANAGE_PERMISSION]"
-          type="secondary"
+          color="secondary"
           @click="openDocumentModal()"
         >
           <template #icon>
@@ -1655,18 +1655,18 @@ onBeforeUnmount(() => {
 
         <div
           v-if="showIndexErrorNotice"
-          class=":uno: flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 max-[640px]:flex-col max-[640px]:items-start"
+          class=":uno: flex items-center gap-3 rounded-lg border border-danger/30 bg-danger-soft px-3.5 py-3 max-[640px]:flex-col max-[640px]:items-start"
         >
           <span
-            class=":uno: grid h-9 w-9 flex-none place-items-center rounded-full bg-red-100 text-red-600"
+            class=":uno: grid h-9 w-9 flex-none place-items-center rounded-full bg-danger-soft text-danger-strong"
           >
             <RiAlertLine />
           </span>
           <div class=":uno: grid min-w-0 flex-1 gap-1">
-            <strong class=":uno: text-[13px] font-bold text-red-900">
+            <strong class=":uno: text-[13px] font-bold text-danger-strong">
               {{ latestTaskFailed ? '上次索引重建失败' : '知识库索引异常' }}
             </strong>
-            <p class=":uno: m-0 text-xs leading-relaxed text-red-800">{{ indexErrorMessage }}</p>
+            <p class=":uno: m-0 text-xs leading-relaxed text-danger-strong">{{ indexErrorMessage }}</p>
           </div>
           <VButton
             v-if="canManageRag"
@@ -1682,18 +1682,18 @@ onBeforeUnmount(() => {
 
         <div
           v-if="showNeedsRebuildNotice"
-          class=":uno: flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 max-[640px]:flex-col max-[640px]:items-start"
+          class=":uno: flex items-center gap-3 rounded-lg border border-warning/30 bg-warning-soft px-3.5 py-3 max-[640px]:flex-col max-[640px]:items-start"
         >
           <span
-            class=":uno: grid h-9 w-9 flex-none place-items-center rounded-full bg-amber-100 text-amber-600"
+            class=":uno: grid h-9 w-9 flex-none place-items-center rounded-full bg-warning-soft text-warning-strong"
           >
             <RiAlertLine />
           </span>
           <div class=":uno: grid min-w-0 flex-1 gap-1">
-            <strong class=":uno: text-[13px] font-bold text-amber-900">
+            <strong class=":uno: text-[13px] font-bold text-warning-strong">
               {{ rebuildNoticeTitle }}
             </strong>
-            <p class=":uno: m-0 text-xs leading-relaxed text-amber-800">
+            <p class=":uno: m-0 text-xs leading-relaxed text-warning-strong">
               {{ rebuildNoticeDescription }}
             </p>
           </div>
@@ -1724,7 +1724,7 @@ onBeforeUnmount(() => {
               >
                 <VButton
                   size="sm"
-                  type="secondary"
+                  color="secondary"
                   :loading="forceStoppingIndex"
                   :disabled="forceRebuildingIndex"
                   @click="forceStopIndexTask"
@@ -1736,7 +1736,7 @@ onBeforeUnmount(() => {
                 </VButton>
                 <VButton
                   size="sm"
-                  type="danger"
+                  color="danger"
                   :loading="forceRebuildingIndex"
                   :disabled="forceStoppingIndex"
                   @click="forceRebuildIndex"
@@ -1749,9 +1749,9 @@ onBeforeUnmount(() => {
               </VSpace>
             </div>
           </div>
-          <div class=":uno: h-1.5 overflow-hidden rounded-full bg-[var(--sw-subtle)]">
+          <div class=":uno: h-1.5 overflow-hidden rounded-full bg-surface-fill">
             <span
-              class=":uno: block h-full rounded-full bg-[var(--sw-subtle)]0 transition-all duration-300"
+              class=":uno: block h-full rounded-full bg-primary transition-all duration-300"
               :style="{ width: `${latestTask.status?.progress ?? 0}%` }"
             ></span>
           </div>
@@ -1768,7 +1768,7 @@ onBeforeUnmount(() => {
               <RiSearchLine class=":uno: h-4 w-4 text-[var(--sw-muted)]" />
               <span>RAG 命中调试</span>
             </div>
-            <VButton size="sm" circle v-tooltip="'关闭'" @click="showSearchPanel = false">
+            <VButton size="sm" shape="circle" v-tooltip="'关闭'" @click="showSearchPanel = false">
               <template #icon>
                 <RiCloseLine class="h-full w-full" />
               </template>
@@ -1817,10 +1817,10 @@ onBeforeUnmount(() => {
                 v-else-if="searchResults.length === 0"
                 class=":uno: flex min-h-[160px] flex-col items-center justify-center gap-2 text-xs text-[var(--sw-faint)]"
               >
-                <RiSearchLine class=":uno: h-8 w-8 text-slate-300" />
+                <RiSearchLine class=":uno: h-8 w-8 text-foreground-subtle" />
                 <span>{{ searchQuery ? '没有匹配的结果' : '输入关键词开始测试' }}</span>
               </div>
-              <div v-else class=":uno: divide-y divide-slate-100 bg-[var(--sw-bg)]">
+              <div v-else class=":uno: divide-y divide-border bg-[var(--sw-bg)]">
                 <div
                   v-for="(item, index) in searchResults"
                   :key="item.id"
@@ -1902,7 +1902,7 @@ onBeforeUnmount(() => {
               <RiQuestionAnswerLine class=":uno: h-4 w-4 text-[var(--sw-muted)]" />
               <span>RAG 问答</span>
             </div>
-            <VButton size="sm" circle v-tooltip="'关闭'" @click="showAskPanel = false">
+            <VButton size="sm" shape="circle" v-tooltip="'关闭'" @click="showAskPanel = false">
               <template #icon>
                 <RiCloseLine class="h-full w-full" />
               </template>
@@ -1918,12 +1918,12 @@ onBeforeUnmount(() => {
               rows="4"
             />
             <VSpace>
-              <VButton type="primary" :loading="asking" @click="runAsk">提问</VButton>
-              <VButton v-if="asking" type="secondary" @click="stopAsk">停止</VButton>
+              <VButton color="primary" :loading="asking" @click="runAsk">提问</VButton>
+              <VButton v-if="asking" color="secondary" @click="stopAsk">停止</VButton>
             </VSpace>
             <div
               v-if="askStreamError"
-              class=":uno: rounded-lg bg-red-50 px-3 py-2.5 text-xs leading-relaxed text-red-700"
+              class=":uno: rounded-lg bg-danger-soft px-3 py-2.5 text-xs leading-relaxed text-danger-strong"
             >
               {{ askStreamError }}
             </div>
@@ -1995,10 +1995,10 @@ onBeforeUnmount(() => {
                   <template #extra>
                     <VStatusDot
                       v-if="!document.metadata.deletionTimestamp"
-                      :state="document.spec?.enabled !== false ? 'success' : 'default'"
+                      :color="document.spec?.enabled !== false ? 'success' : 'default'"
                       :text="document.spec?.enabled !== false ? '启用' : '禁用'"
                     />
-                    <VStatusDot v-else v-tooltip="'删除中'" state="warning" text="删除中" />
+                    <VStatusDot v-else v-tooltip="'删除中'" color="warning" text="删除中" />
                   </template>
                 </VEntityField>
               </template>
@@ -2085,7 +2085,9 @@ onBeforeUnmount(() => {
     </div>
   </template>
 
-  <VModal class="sw-workbench-dialog"
+  <VModal
+    class="sw-workbench-dialog"
+    data-summaraid-ui
     v-model:visible="showKnowledgeBaseModal"
     :title="editingKnowledgeBase ? '编辑知识库' : '新建知识库'"
     :width="480"
@@ -2123,12 +2125,14 @@ onBeforeUnmount(() => {
     <template #footer>
       <VSpace>
         <VButton @click="showKnowledgeBaseModal = false">取消</VButton>
-        <VButton type="primary" @click="saveKnowledgeBase">保存</VButton>
+        <VButton color="primary" @click="saveKnowledgeBase">保存</VButton>
       </VSpace>
     </template>
   </VModal>
 
-  <VModal class="sw-workbench-dialog"
+  <VModal
+    class="sw-workbench-dialog"
+    data-summaraid-ui
     v-model:visible="showDocumentModal"
     :title="editingDocument ? '编辑知识库条目' : '新建知识库条目'"
     :width="650"
@@ -2204,12 +2208,18 @@ onBeforeUnmount(() => {
     <template #footer>
       <VSpace>
         <VButton @click="showDocumentModal = false">取消</VButton>
-        <VButton type="primary" @click="saveDocument">保存</VButton>
+        <VButton color="primary" @click="saveDocument">保存</VButton>
       </VSpace>
     </template>
   </VModal>
 
-  <VModal class="sw-workbench-dialog" v-model:visible="showImportPostsModal" title="导入知识库" :width="820">
+  <VModal
+    class="sw-workbench-dialog"
+    data-summaraid-ui
+    v-model:visible="showImportPostsModal"
+    title="导入知识库"
+    :width="820"
+  >
     <div class=":uno: grid gap-4">
       <div class=":uno: flex flex-wrap gap-2 rounded-lg bg-[var(--sw-subtle)] p-1">
         <button
@@ -2288,18 +2298,18 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          class=":uno: rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-3 text-amber-950"
+          class=":uno: rounded-lg border border-warning/30 bg-warning-soft px-3 py-3 text-warning-strong"
         >
           <div class=":uno: flex items-start justify-between gap-3 max-[720px]:flex-col">
             <div class=":uno: flex min-w-0 gap-2.5">
               <div
-                class=":uno: mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-md bg-amber-100 text-amber-700"
+                class=":uno: mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-md bg-warning-soft text-warning-strong"
               >
                 <RiAlertLine class=":uno: h-4.5 w-4.5" />
               </div>
               <div class=":uno: min-w-0">
                 <p class=":uno: m-0 text-sm font-semibold">导入完成后立即索引</p>
-                <p class=":uno: m-0 mt-1 text-xs leading-5 text-amber-800">
+                <p class=":uno: m-0 mt-1 text-xs leading-5 text-warning-strong">
                   只会向量化本次导入的条目；如果模型或分块配置变化，会自动切换为全量重建以保持索引一致。
                 </p>
               </div>
@@ -2382,13 +2392,7 @@ onBeforeUnmount(() => {
               <template #end>
                 <VEntityField>
                   <template #description>
-                    <VTag
-                      :class="
-                        post.imported
-                          ? ':uno: bg-emerald-50 text-emerald-700'
-                          : ':uno: bg-[var(--sw-subtle)] text-[var(--sw-muted)]'
-                      "
-                    >
+                    <VTag :color="post.imported ? 'success' : 'default'">
                       {{ post.imported ? '已导入' : '未导入' }}
                     </VTag>
                   </template>
@@ -2491,13 +2495,7 @@ onBeforeUnmount(() => {
               <template #end>
                 <VEntityField>
                   <template #description>
-                    <VTag
-                      :class="
-                        document.imported
-                          ? ':uno: bg-emerald-50 text-emerald-700'
-                          : ':uno: bg-[var(--sw-subtle)] text-[var(--sw-muted)]'
-                      "
-                    >
+                    <VTag :color="document.imported ? 'success' : 'default'">
                       {{ document.imported ? '已导入' : '未导入' }}
                     </VTag>
                   </template>
@@ -2534,7 +2532,7 @@ onBeforeUnmount(() => {
           导入所选 {{ selectedImportCount }}
         </VButton>
         <VButton
-          type="primary"
+          color="primary"
           :loading="importing"
           :disabled="activeImportPrimaryDisabled"
           @click="importAllActive"
@@ -2547,77 +2545,79 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.kb-list :deep(.entity-start),
-.document-list :deep(.entity-start) {
-  min-width: 0;
-  width: 100%;
-}
-
-.kb-list :deep(.entity-end),
-.document-list :deep(.entity-end) {
-  gap: 18px;
-  row-gap: 6px;
-}
-
-.kb-list :deep(.entity-field-wrapper),
-.document-list :deep(.entity-field-wrapper) {
-  max-width: none;
-}
-
-.panel-form-row :deep(.formkit-outer),
-.panel-form-row :deep(.formkit-wrapper),
-.panel-form-row :deep(.formkit-inner) {
-  margin-bottom: 0;
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-}
-
-.panel-form-row :deep(.formkit-input) {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.form-stack :deep(.formkit-outer),
-.form-stack :deep(.formkit-wrapper),
-.form-stack :deep(.formkit-inner) {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-}
-
-.form-stack :deep(.formkit-input) {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.post-list :deep(.entity-start) {
-  min-width: 0;
-  width: 100%;
-}
-
-.post-list :deep(.entity-end) {
-  gap: 14px;
-  row-gap: 6px;
-}
-
-.selection-checkbox input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  cursor: pointer;
-  accent-color: var(--sw-text);
-}
-
-@media (max-width: 720px) {
+@layer halo-plugins.summaraidGPT {
   .kb-list :deep(.entity-start),
-  .document-list :deep(.entity-start),
+  .document-list :deep(.entity-start) {
+    min-width: 0;
+    width: 100%;
+  }
+
   .kb-list :deep(.entity-end),
   .document-list :deep(.entity-end) {
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    gap: 18px;
+    row-gap: 6px;
+  }
+
+  .kb-list :deep(.entity-field-wrapper),
+  .document-list :deep(.entity-field-wrapper) {
+    max-width: none;
+  }
+
+  .panel-form-row :deep(.formkit-outer),
+  .panel-form-row :deep(.formkit-wrapper),
+  .panel-form-row :deep(.formkit-inner) {
+    margin-bottom: 0;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .panel-form-row :deep(.formkit-input) {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .form-stack :deep(.formkit-outer),
+  .form-stack :deep(.formkit-wrapper),
+  .form-stack :deep(.formkit-inner) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .form-stack :deep(.formkit-input) {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .post-list :deep(.entity-start) {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .post-list :deep(.entity-end) {
+    gap: 14px;
+    row-gap: 6px;
+  }
+
+  .selection-checkbox input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--sw-text);
+  }
+
+  @media (max-width: 720px) {
+    .kb-list :deep(.entity-start),
+    .document-list :deep(.entity-start),
+    .kb-list :deep(.entity-end),
+    .document-list :deep(.entity-end) {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
   }
 }
 </style>

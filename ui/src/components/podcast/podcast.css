@@ -1,3 +1,4 @@
+@layer halo-plugins.summaraidGPT {
 .sw-podcast-studio {
   min-width: 0;
 }
@@ -245,4 +246,5 @@
   .sw-podcast-script {
     padding: 14px;
   }
+}
 }

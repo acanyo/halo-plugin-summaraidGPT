@@ -119,83 +119,85 @@ function editProjectId(event: Event) {
 </template>
 
 <style scoped>
-.sw-lingui-summary-settings {
-  display: block;
-  min-width: 0;
-  width: 100%;
-}
-.sw-lingui-project-field {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  min-width: 0;
-  width: 100%;
-  margin-bottom: 23px;
-}
-.sw-lingui-project-label {
-  color: var(--sw-text, #171717);
-  font-size: 13px;
-  font-weight: 500;
-}
-.sw-lingui-project-input {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--sw-border, #e5e5e5);
-  border-radius: 5px;
-  padding: 8px 12px;
-  background: transparent;
-  color: var(--sw-text, #171717);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.sw-lingui-project-input:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-.sw-lingui-project-help {
-  margin: 0;
-  color: var(--sw-muted, #737373);
-  font-size: 12px;
-  line-height: 1.8;
-}
-.sw-lingui-summary-notice,
-.sw-lingui-summary-help,
-.sw-lingui-design-guide {
-  color: var(--sw-muted, #737373);
-  font-size: 12px;
-  line-height: 1.8;
-}
-.sw-lingui-summary-notice {
-  margin: 0 0 16px;
-}
-.sw-lingui-summary-help {
-  margin: 0 0 20px;
-}
-.sw-lingui-summary-help a {
-  color: var(--sw-text, #171717);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.sw-lingui-design-guide {
-  margin-bottom: 20px;
-}
-.sw-lingui-design-guide summary {
-  width: fit-content;
-  color: var(--sw-text, #171717);
-  cursor: pointer;
-}
-.sw-lingui-design-guide > p {
-  margin: 12px 0;
-}
-.sw-lingui-design-guide > span {
-  margin-left: 12px;
-}
-.sw-lingui-design-prompt {
-  padding: 14px 16px;
-  border: 1px solid var(--sw-border, #e5e5e5);
-  border-radius: 8px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  user-select: text;
+@layer halo-plugins.summaraidGPT {
+  .sw-lingui-summary-settings {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .sw-lingui-project-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+    width: 100%;
+    margin-bottom: 23px;
+  }
+  .sw-lingui-project-label {
+    color: var(--sw-text, var(--ui-color-foreground));
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .sw-lingui-project-input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--sw-border, var(--ui-color-border));
+    border-radius: var(--ui-radius-md);
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--sw-text, var(--ui-color-foreground));
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .sw-lingui-project-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .sw-lingui-project-help {
+    margin: 0;
+    color: var(--sw-muted, var(--ui-color-foreground-muted));
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .sw-lingui-summary-notice,
+  .sw-lingui-summary-help,
+  .sw-lingui-design-guide {
+    color: var(--sw-muted, var(--ui-color-foreground-muted));
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .sw-lingui-summary-notice {
+    margin: 0 0 16px;
+  }
+  .sw-lingui-summary-help {
+    margin: 0 0 20px;
+  }
+  .sw-lingui-summary-help a {
+    color: var(--sw-text, var(--ui-color-foreground));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sw-lingui-design-guide {
+    margin-bottom: 20px;
+  }
+  .sw-lingui-design-guide summary {
+    width: fit-content;
+    color: var(--sw-text, var(--ui-color-foreground));
+    cursor: pointer;
+  }
+  .sw-lingui-design-guide > p {
+    margin: 12px 0;
+  }
+  .sw-lingui-design-guide > span {
+    margin-left: 12px;
+  }
+  .sw-lingui-design-prompt {
+    padding: 14px 16px;
+    border: 1px solid var(--sw-border, var(--ui-color-border));
+    border-radius: var(--ui-radius-lg);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
 }
 </style>

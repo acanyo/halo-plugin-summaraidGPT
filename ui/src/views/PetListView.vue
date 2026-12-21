@@ -378,9 +378,9 @@ const spritePreviewStyle = (spritesheetUrl?: string, frameHeight = PET_LIST_PREV
 
 const statusInfo = (pet: PetCompanion) => {
   if (pet.spec?.active) {
-    return { state: 'success' as const, text: '启用中' }
+    return { color: 'success' as const, text: '启用中' }
   }
-  return { state: 'default' as const, text: '未启用' }
+  return { color: 'default' as const, text: '未启用' }
 }
 
 const isPetdexCatalogImported = (pet: PetdexCatalogItem) =>
@@ -456,7 +456,7 @@ onMounted(loadPets)
     <template #actions>
       <VSpace>
         <RouterLink v-if="hasUiPermission('system:plugins:view')" :to="workbenchLocation('settings', { group: 'assistant' })" class="sw-button">助手设置</RouterLink>
-        <VButton type="secondary" :loading="loading" @click="loadPets()">
+        <VButton color="secondary" :loading="loading" @click="loadPets()">
           <template #icon>
             <IconRefreshLine class="h-full w-full" />
           </template>
@@ -465,7 +465,7 @@ onMounted(loadPets)
         <VButton
           v-if="canManagePets"
           v-permission="[PETS_MANAGE_PERMISSION]"
-          type="secondary"
+          color="secondary"
           @click="openPetdexCatalog"
         >
           <template #icon>
@@ -476,7 +476,7 @@ onMounted(loadPets)
         <VButton
           v-if="canManagePets"
           v-permission="[PETS_MANAGE_PERMISSION]"
-          type="secondary"
+          color="secondary"
           @click="openPetModal()"
         >
           <template #icon>
@@ -514,7 +514,7 @@ onMounted(loadPets)
           name="petdexCommand"
           placeholder="curl -sSf https://petdex.dev/install/iikun | sh"
         />
-        <VButton type="primary" :loading="importing" @click="importPet">
+        <VButton color="primary" :loading="importing" @click="importPet">
           <template #icon>
             <RiSparkling2Line class="h-full w-full" />
           </template>
@@ -560,10 +560,10 @@ onMounted(loadPets)
               class=":uno: relative grid h-[72px] w-[72px] place-items-center overflow-hidden rounded-lg border border-[var(--sw-border)] bg-[var(--sw-sidebar)]"
             >
               <span
-                class=":uno: absolute bottom-2 h-1.5 w-10 rounded-full bg-slate-900/10 blur-[3px]"
+                class=":uno: absolute bottom-2 h-1.5 w-10 rounded-full bg-foreground/10 blur-[3px]"
               ></span>
               <span
-                class=":uno: relative block bg-no-repeat drop-shadow-[0_7px_8px_rgba(15,23,42,0.16)] [background-position:0_0] [image-rendering:pixelated]"
+                class=":uno: relative block bg-no-repeat drop-shadow-[0_7px_8px_color-mix(in_oklab,var(--ui-color-scrim)_40%,transparent)] [background-position:0_0] [image-rendering:pixelated]"
                 :style="previewStyle(pet)"
               ></span>
             </div>
@@ -576,7 +576,7 @@ onMounted(loadPets)
                 <VStatusDot
                   v-if="pet.metadata.deletionTimestamp"
                   v-tooltip="'删除中'"
-                  state="warning"
+                  color="warning"
                   text="删除中"
                 />
                 <VStatusDot v-else v-bind="statusInfo(pet)" />
@@ -671,7 +671,9 @@ onMounted(loadPets)
     </VCard>
   </div>
 
-  <VModal class="sw-workbench-dialog"
+  <VModal
+    class="sw-workbench-dialog"
+    data-summaraid-ui
     v-model:visible="showPetModal"
     :title="editingPet ? '编辑宠物' : '手动添加宠物'"
     :width="680"
@@ -742,12 +744,18 @@ onMounted(loadPets)
     <template #footer>
       <VSpace>
         <VButton @click="showPetModal = false">取消</VButton>
-        <VButton type="primary" :loading="saving" @click="savePet">保存</VButton>
+        <VButton color="primary" :loading="saving" @click="savePet">保存</VButton>
       </VSpace>
     </template>
   </VModal>
 
-  <VModal class="sw-workbench-dialog" v-model:visible="showPetdexCatalogModal" title="PetDex 宠物库" :width="920">
+  <VModal
+    class="sw-workbench-dialog"
+    data-summaraid-ui
+    v-model:visible="showPetdexCatalogModal"
+    title="PetDex 宠物库"
+    :width="920"
+  >
     <div class=":uno: grid gap-3">
       <div class=":uno: flex items-center justify-between gap-3">
         <div class=":uno: flex flex-wrap items-center gap-2 text-[13px] text-[var(--sw-muted)]">
@@ -790,10 +798,10 @@ onMounted(loadPets)
                 class=":uno: relative grid h-[72px] w-[72px] place-items-center overflow-hidden rounded-lg border border-[var(--sw-border)] bg-[var(--sw-sidebar)]"
               >
                 <span
-                  class=":uno: absolute bottom-2 h-1.5 w-10 rounded-full bg-slate-900/10 blur-[3px]"
+                  class=":uno: absolute bottom-2 h-1.5 w-10 rounded-full bg-foreground/10 blur-[3px]"
                 ></span>
                 <span
-                  class=":uno: relative block bg-no-repeat drop-shadow-[0_7px_8px_rgba(15,23,42,0.16)] [background-position:0_0] [image-rendering:pixelated]"
+                  class=":uno: relative block bg-no-repeat drop-shadow-[0_7px_8px_color-mix(in_oklab,var(--ui-color-scrim)_40%,transparent)] [background-position:0_0] [image-rendering:pixelated]"
                   :style="spritePreviewStyle(catalogSpritesheetUrl(pet), PET_CATALOG_PREVIEW_HEIGHT)"
                 ></span>
               </div>
@@ -823,7 +831,7 @@ onMounted(loadPets)
                 <VButton
                   v-permission="[PETS_MANAGE_PERMISSION]"
                   size="sm"
-                  type="secondary"
+                  color="secondary"
                   :loading="importingCatalogPet === pet.slug"
                   @click="importCatalogPet(pet)"
                 >
@@ -854,70 +862,72 @@ onMounted(loadPets)
 </template>
 
 <style scoped>
-.pet-import-compact :deep(.formkit-outer) {
-  margin-bottom: 0;
-}
+@layer halo-plugins.summaraidGPT {
+  .pet-import-compact :deep(.formkit-outer) {
+    margin-bottom: 0;
+  }
 
-.pet-import-compact :deep(.formkit-wrapper),
-.pet-import-compact :deep(.formkit-inner) {
-  width: 100%;
-  max-width: none;
-}
-
-.pet-import-compact :deep(input) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
-}
-
-.pet-list :deep(.entity-start) {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.pet-list :deep(.entity-end) {
-  flex: 0 0 auto;
-  gap: 16px;
-  row-gap: 6px;
-}
-
-.pet-list :deep(.entity-field-wrapper) {
-  max-width: none;
-}
-
-.pet-form-stack > * {
-  min-width: 0;
-}
-
-.pet-form-stack :deep(.formkit-outer),
-.pet-form-stack :deep(.formkit-wrapper),
-.pet-form-stack :deep(.formkit-inner) {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-}
-
-.pet-form-stack :deep(.formkit-input) {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.catalog-list :deep(.entity-end) {
-  gap: 12px;
-  row-gap: 6px;
-}
-
-.catalog-list :deep(.entity-start) {
-  min-width: 0;
-  width: 100%;
-}
-
-@media (max-width: 640px) {
-  .pet-list :deep(.entity-start),
-  .pet-list :deep(.entity-end) {
+  .pet-import-compact :deep(.formkit-wrapper),
+  .pet-import-compact :deep(.formkit-inner) {
     width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .pet-import-compact :deep(input) {
+    font-family: var(--ui-font-mono);
+    font-size: 13px;
+  }
+
+  .pet-list :deep(.entity-start) {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pet-list :deep(.entity-end) {
+    flex: 0 0 auto;
+    gap: 16px;
+    row-gap: 6px;
+  }
+
+  .pet-list :deep(.entity-field-wrapper) {
+    max-width: none;
+  }
+
+  .pet-form-stack > * {
+    min-width: 0;
+  }
+
+  .pet-form-stack :deep(.formkit-outer),
+  .pet-form-stack :deep(.formkit-wrapper),
+  .pet-form-stack :deep(.formkit-inner) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .pet-form-stack :deep(.formkit-input) {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .catalog-list :deep(.entity-end) {
+    gap: 12px;
+    row-gap: 6px;
+  }
+
+  .catalog-list :deep(.entity-start) {
+    min-width: 0;
+    width: 100%;
+  }
+
+  @media (max-width: 640px) {
+    .pet-list :deep(.entity-start),
+    .pet-list :deep(.entity-end) {
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
   }
 }
 </style>

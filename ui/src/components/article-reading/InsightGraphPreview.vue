@@ -14,6 +14,7 @@ import {
   preserveGraphCenter,
   revealGraphNode,
 } from '../../../../shared/insight-graph/viewport'
+import '../../../../shared/insight-graph/graph.css'
 
 const props = defineProps<{ spec: ArticleReadingSpec }>()
 const mode = ref<'graph' | 'outline'>('graph')
@@ -305,4 +306,17 @@ onMounted(() => {
   </section>
 </template>
 
-<style src="../../../../shared/insight-graph/graph.css" scoped></style>
+<style>
+@layer halo-plugins.summaraidGPT {
+  .sw-workbench .ig-reader {
+    --ig-bg: var(--sw-bg);
+    --ig-surface: var(--sw-sidebar);
+    --ig-subtle: var(--sw-subtle);
+    --ig-text: var(--sw-text);
+    --ig-muted: var(--sw-muted);
+    --ig-line: var(--sw-border);
+    --ig-accent: var(--sw-accent);
+    font-family: var(--ui-font-sans);
+  }
+}
+</style>

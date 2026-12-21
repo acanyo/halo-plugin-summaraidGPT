@@ -44,7 +44,7 @@ function navigate(tab: WorkbenchTabId) {
 </script>
 
 <template>
-  <div class="sw-workbench">
+  <div class="sw-workbench" data-summaraid-ui>
     <header class="sw-app-header">
       <RouterLink :to="workbenchLocation('overview')" class="sw-brand" aria-label="智阅工作台概览">
         <img

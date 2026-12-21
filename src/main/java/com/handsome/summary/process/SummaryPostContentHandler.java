@@ -6,7 +6,6 @@ import com.handsome.summary.service.SettingConfigGetter;
 import java.util.Properties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 import org.springframework.util.PropertyPlaceholderHelper;
@@ -25,7 +24,7 @@ public class SummaryPostContentHandler implements ReactivePostContentHandler {
     private final ObjectProvider<ArticleReadingService> articleReadingServiceProvider;
 
     @Override
-    public Mono<PostContentContext> handle(@NotNull PostContentContext contentContext) {
+    public Mono<PostContentContext> handle(PostContentContext contentContext) {
         return Mono.zip(
             settingConfigGetter.getSummaryConfig(),
             settingConfigGetter.getArticleReadingConfig()

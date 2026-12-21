@@ -1,3 +1,4 @@
+@layer halo-plugins.summaraidGPT {
 .sw-settings-layout {
   display: grid;
   grid-template-columns: 210px minmax(0, 850px);
@@ -290,4 +291,5 @@
 
 .sw-settings-action.is-secondary {
   margin-bottom: 24px;
+}
 }

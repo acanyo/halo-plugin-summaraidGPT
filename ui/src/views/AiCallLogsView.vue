@@ -279,7 +279,7 @@ onMounted(loadLogs)
           v-if="canManageLogs"
           v-permission="[AI_CALL_LOGS_MANAGE_PERMISSION]"
           size="sm"
-          type="danger"
+          color="danger"
           :loading="clearing"
           :disabled="loading || clearing || total === 0"
           @click="clearLogs"
@@ -289,7 +289,7 @@ onMounted(loadLogs)
           </template>
           清空日志
         </VButton>
-        <VButton type="secondary" :loading="loading" @click="loadLogs()">
+        <VButton color="secondary" :loading="loading" @click="loadLogs()">
           <template #icon>
             <IconRefreshLine class="h-full w-full" />
           </template>
@@ -300,13 +300,16 @@ onMounted(loadLogs)
   </WorkbenchSectionHeader>
 
   <div class="sw-module-body :uno: flex flex-col gap-4">
-    <VCard v-if="latestError" :body-class="[':uno: flex gap-3 bg-red-50 px-4 py-3.5 text-red-800']">
+    <VCard
+      v-if="latestError"
+      :body-class="[':uno: flex gap-3 bg-danger-soft px-4 py-3.5 text-danger-strong']"
+    >
       <RiPulseLine class=":uno: mt-px h-5 w-5 flex-none" />
       <div>
-        <strong class=":uno: text-[13px] text-red-900">
+        <strong class=":uno: text-[13px] text-danger-strong">
           最近失败：{{ operationText(latestError.operation) }}
         </strong>
-        <p class=":uno: m-0 mt-1 break-words text-xs leading-relaxed text-red-700">
+        <p class=":uno: m-0 mt-1 break-words text-xs leading-relaxed text-danger-strong">
           {{ latestError.errorType || 'Error' }}：{{ latestError.errorMessage }}
         </p>
       </div>
@@ -362,12 +365,12 @@ onMounted(loadLogs)
                   <VStatusDot
                     v-if="isLogDeleting(log)"
                     v-tooltip="'删除中'"
-                    state="warning"
+                    color="warning"
                     text="删除中"
                   />
                   <VStatusDot
                     v-else
-                    :state="log.spec?.success === false ? 'error' : 'success'"
+                    :color="log.spec?.success === false ? 'danger' : 'success'"
                     :text="log.spec?.success === false ? '失败' : '成功'"
                   />
                   <span
@@ -444,7 +447,7 @@ onMounted(loadLogs)
             <div class=":uno: grid gap-2 px-4 pb-3">
               <div
                 v-if="log.spec?.success === false"
-                class=":uno: break-words rounded-lg bg-red-50 px-2.5 py-2 text-xs leading-relaxed text-red-700"
+                class=":uno: break-words rounded-lg bg-danger-soft px-2.5 py-2 text-xs leading-relaxed text-danger-strong"
               >
                 {{ log.spec?.errorType || 'Error' }}：{{ log.spec?.errorMessage || '未知错误' }}
               </div>
@@ -492,21 +495,23 @@ onMounted(loadLogs)
 </template>
 
 <style scoped>
-.log-entity-list :deep(.entity-start-wrapper),
-.log-entity-list :deep(.entity-end-wrapper) {
-  vertical-align: top;
-}
+@layer halo-plugins.summaraidGPT {
+  .log-entity-list :deep(.entity-start-wrapper),
+  .log-entity-list :deep(.entity-end-wrapper) {
+    vertical-align: top;
+  }
 
-.log-entity-list :deep(.entity-end) {
-  gap: 16px;
-  row-gap: 6px;
-}
-
-@media (max-width: 560px) {
-  .log-entity-list :deep(.entity-start),
   .log-entity-list :deep(.entity-end) {
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    gap: 16px;
+    row-gap: 6px;
+  }
+
+  @media (max-width: 560px) {
+    .log-entity-list :deep(.entity-start),
+    .log-entity-list :deep(.entity-end) {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
   }
 }
 </style>

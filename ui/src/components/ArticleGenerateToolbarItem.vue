@@ -1,16 +1,14 @@
 <template>
-  <div class=":uno: inline-block">
+  <div class=":uno: inline-block" data-summaraid-ui>
     <VDropdown
-      v-model:visible="dropdownVisible"
-      :disabled="disabled"
-      :triggers="['click']"
-      :auto-close="false"
-      :close-on-content-click="false"
-      @update:visible="handleOpenDropdown"
+      v-model:shown="dropdownVisible"
+      :triggers="[]"
+      :auto-hide="true"
+      @update:shown="handleOpenDropdown"
     >
       <button
         v-tooltip="tooltipText"
-        class=":uno: inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border-none bg-transparent p-1.5 text-gray-500 transition-all duration-200 hover:text-gray-700 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
+        class=":uno: inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border-none bg-transparent p-1.5 text-foreground-muted transition-all duration-200 hover:bg-surface-hover hover:text-foreground disabled:cursor-not-allowed disabled:text-foreground-subtle disabled:hover:bg-transparent"
         :disabled="disabled"
         @click="toggleDropdown"
       >
@@ -18,11 +16,15 @@
       </button>
 
       <template #popper>
-        <div class=":uno: max-h-[650px] w-[900px] overflow-hidden max-md:w-[90vw]" @click.stop>
+        <div
+          data-summaraid-ui
+          class=":uno: max-h-[650px] w-[900px] overflow-hidden bg-surface text-foreground max-md:w-[90vw]"
+          @click.stop
+        >
           <!-- 使用说明 -->
           <div class="p-3">
             <VAlert
-              type="info"
+              color="info"
               title="AI智能生成"
               description="使用AI生成文章、标题和标签，常用写作操作集中在一个入口里"
               :closable="false"
@@ -32,7 +34,7 @@
 
           <!-- 标签页导航 -->
           <div class="p-3">
-            <VTabbar v-model:activeId="activeTab" :items="tabItems" type="default" />
+            <VTabbar v-model:activeId="activeTab" :items="tabItems" variant="default" />
           </div>
 
           <!-- 文章生成标签页 -->
@@ -42,11 +44,11 @@
               class=":uno: grid h-[400px] grid-cols-2 gap-3 p-3 max-md:h-auto max-md:grid-cols-1"
             >
               <!-- 左侧：文章主题区域 -->
-              <div class=":uno: flex flex-col overflow-hidden rounded-md border border-gray-200">
+              <div class=":uno: flex flex-col overflow-hidden rounded-md border border-border">
                 <div
-                  class=":uno: flex items-center justify-between border-b border-gray-200 bg-gray-50 px-3 py-2"
+                  class=":uno: flex items-center justify-between border-b border-border bg-surface-subtle px-3 py-2"
                 >
-                  <h4 class=":uno: m-0 flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                  <h4 class=":uno: m-0 flex items-center gap-1.5 text-xs font-medium text-foreground-secondary">
                     <IconEdit />
                     文章主题
                   </h4>
@@ -68,11 +70,11 @@
               </div>
 
               <!-- 右侧：生成设置区域 -->
-              <div class=":uno: flex flex-col overflow-hidden rounded-md border border-gray-200">
+              <div class=":uno: flex flex-col overflow-hidden rounded-md border border-border">
                 <div
-                  class=":uno: flex items-center justify-between border-b border-gray-200 bg-gray-50 px-3 py-2"
+                  class=":uno: flex items-center justify-between border-b border-border bg-surface-subtle px-3 py-2"
                 >
-                  <h4 class=":uno: m-0 flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                  <h4 class=":uno: m-0 flex items-center gap-1.5 text-xs font-medium text-foreground-secondary">
                     <IconSparkles />
                     生成设置
                   </h4>
@@ -120,14 +122,14 @@
 
             <!-- 错误提示 -->
             <div v-if="errorMessage" class="mt-4">
-              <VAlert type="error" :title="errorMessage" closable @close="errorMessage = ''" />
+              <VAlert color="danger" :title="errorMessage" closable @close="errorMessage = ''" />
             </div>
 
             <!-- 底部操作 -->
             <div class="mt-4 mb-4 flex items-center justify-end gap-2">
               <VButton
                 size="sm"
-                type="primary"
+                color="primary"
                 :disabled="!formData.topic.trim() || loading"
                 :loading="loading"
                 @click="handleGenerate"
@@ -143,11 +145,11 @@
           <!-- 标题生成标签页 -->
           <div v-if="activeTab === 'title'" class="px-4 pb-4">
             <!-- 标题生成设置区域 -->
-            <div class=":uno: mb-4 rounded-md border border-gray-200 bg-gray-50 p-3">
+            <div class=":uno: mb-4 rounded-md border border-border bg-surface-subtle p-3">
               <div class=":uno: w-full">
                 <div class=":uno: grid grid-cols-2 gap-3 max-md:grid-cols-1">
                   <div class=":uno: flex flex-col gap-1.5">
-                    <label class=":uno: m-0 text-xs font-medium text-gray-700">标题风格</label>
+                    <label class=":uno: m-0 text-xs font-medium text-foreground-secondary">标题风格</label>
                     <FormKit
                       v-model="titleStyle"
                       type="select"
@@ -158,7 +160,7 @@
                     />
                   </div>
                   <div class=":uno: flex flex-col gap-1.5">
-                    <label class=":uno: m-0 text-xs font-medium text-gray-700">生成数量</label>
+                    <label class=":uno: m-0 text-xs font-medium text-foreground-secondary">生成数量</label>
                     <FormKit
                       v-model="titleCount"
                       type="number"
@@ -178,7 +180,7 @@
             >
               <VButton
                 size="sm"
-                type="primary"
+                color="primary"
                 :loading="titleLoading"
                 :disabled="!canGenerateTitle"
                 @click="generateTitles"
@@ -188,7 +190,7 @@
                 </template>
                 生成标题
               </VButton>
-              <span class=":uno: flex-1 text-xs text-gray-500">
+              <span class=":uno: flex-1 text-xs text-foreground-muted">
                 将根据编辑器内容生成 {{ titleCount }} 个{{ titleStyle }}风格的标题
               </span>
             </div>
@@ -196,7 +198,7 @@
             <!-- 错误提示 -->
             <div v-if="titleErrorMessage" class="mb-4">
               <VAlert
-                type="error"
+                color="danger"
                 :title="titleErrorMessage"
                 closable
                 @close="titleErrorMessage = ''"
@@ -209,29 +211,29 @@
                 <div
                   v-for="(title, index) in generatedTitles"
                   :key="index"
-                  class=":uno: flex cursor-pointer items-center justify-between rounded-lg border border-gray-200 p-3 transition-colors duration-150 hover:bg-gray-50"
+                  class=":uno: flex cursor-pointer items-center justify-between rounded-lg border border-border p-3 transition-colors duration-150 hover:bg-surface-hover"
                   @click="copyTitle(title)"
                 >
-                  <span class="text-sm text-gray-900 flex-1">{{ title }}</span>
-                  <span class="text-xs text-gray-500 ml-2">点击复制</span>
+                  <span class="text-sm text-foreground flex-1">{{ title }}</span>
+                  <span class="text-xs text-foreground-muted ml-2">点击复制</span>
                 </div>
               </div>
             </div>
 
             <!-- 空状态 -->
             <div v-else-if="!titleLoading && !titleErrorMessage" class="text-center py-8 mb-4">
-              <div class="text-sm text-gray-500">
+              <div class="text-sm text-foreground-muted">
                 点击"生成标题"按钮开始生成，生成的标题可以点击复制
               </div>
             </div>
           </div>
 
           <div v-if="activeTab === 'tags'" class="px-4 pb-4">
-            <div class="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+            <div class="mb-4 rounded-lg border border-border bg-surface-subtle p-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div class="text-sm font-medium text-gray-900">AI标签生成</div>
-                  <div class="mt-1 text-xs text-gray-500">
+                  <div class="text-sm font-medium text-foreground">AI标签生成</div>
+                  <div class="mt-1 text-xs text-foreground-muted">
                     基于当前文章内容生成建议标签，确认后会直接写回文章。
                   </div>
                 </div>
@@ -239,14 +241,14 @@
                   <VButton
                     v-if="!tagLoading && tags.length > 0"
                     size="sm"
-                    type="secondary"
+                    color="secondary"
                     @click="handleSelectAll"
                   >
                     {{ isAllSelected ? '取消全选' : '全选' }}
                   </VButton>
                   <VButton
                     size="sm"
-                    type="secondary"
+                    color="secondary"
                     :loading="tagLoading"
                     @click="handleRefreshTags"
                   >
@@ -259,26 +261,26 @@
               </div>
             </div>
 
-            <div class="rounded-lg border border-gray-200 bg-white">
+            <div class="rounded-lg border border-border bg-surface">
               <div v-if="tagLoading" class="flex items-center justify-center py-10">
                 <VLoading />
-                <span class="ml-2 text-sm text-gray-500">AI 正在生成标签...</span>
+                <span class="ml-2 text-sm text-foreground-muted">AI 正在生成标签...</span>
               </div>
 
               <div v-else-if="tagErrorMessage" class="p-6">
-                <VEmpty title="标签生成失败" :description="tagErrorMessage">
+                <VEmpty title="标签生成失败" :message="tagErrorMessage">
                   <template #actions>
-                    <VButton size="sm" type="primary" @click="handleRefreshTags"> 重试 </VButton>
+                    <VButton size="sm" color="primary" @click="handleRefreshTags"> 重试 </VButton>
                   </template>
                 </VEmpty>
               </div>
 
               <div v-else-if="tags.length > 0">
-                <div class="border-b border-gray-100 px-4 py-3 text-xs text-gray-500">
+                <div class="border-b border-border px-4 py-3 text-xs text-foreground-muted">
                   共 {{ tagStats.total }} 个标签，
-                  <span class="text-green-600">已有 {{ tagStats.existing }}</span>
+                  <span class="text-success-strong">已有 {{ tagStats.existing }}</span>
                   ，
-                  <span class="text-orange-500">新增 {{ tagStats.new }}</span>
+                  <span class="text-warning-strong">新增 {{ tagStats.new }}</span>
                 </div>
 
                 <div class="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto p-4">
@@ -289,32 +291,32 @@
                     class="inline-flex items-center justify-center gap-1 rounded-lg border px-3 py-2 text-center text-sm font-medium transition-all duration-150"
                     :class="
                       selectedTags.includes(tag.name)
-                        ? 'border-blue-300 bg-blue-50 text-blue-700 shadow-sm'
-                        : 'border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300 hover:bg-gray-100'
+                        ? 'border-primary bg-primary-soft text-primary-strong shadow-sm'
+                        : 'border-border bg-surface-subtle text-foreground-secondary hover:border-border-strong hover:bg-surface-muted'
                     "
                     @click="toggleTag(tag.name)"
                   >
                     <span class="truncate">{{ tag.name }}</span>
                     <span
                       v-if="tag.isExisting"
-                      class="rounded bg-green-100 px-1 py-0.5 text-[10px] font-medium text-green-700"
+                      class="rounded bg-success-soft px-1 py-0.5 text-[10px] font-medium text-success-strong"
                     >
                       已有
                     </span>
                     <span
                       v-else
-                      class="rounded bg-orange-100 px-1 py-0.5 text-[10px] font-medium text-orange-700"
+                      class="rounded bg-warning-soft px-1 py-0.5 text-[10px] font-medium text-warning-strong"
                     >
                       新增
                     </span>
                   </button>
                 </div>
 
-                <div class="flex items-center justify-between border-t border-gray-100 px-4 py-3">
-                  <span class="text-xs text-gray-500">已选择 {{ selectedTags.length }} 个标签</span>
+                <div class="flex items-center justify-between border-t border-border px-4 py-3">
+                  <span class="text-xs text-foreground-muted">已选择 {{ selectedTags.length }} 个标签</span>
                   <VButton
                     size="sm"
-                    type="primary"
+                    color="primary"
                     :disabled="selectedTags.length === 0"
                     :loading="tagLoading"
                     @click="confirmSelection"
@@ -327,10 +329,10 @@
               <div v-else class="p-6">
                 <VEmpty
                   title="还没有生成标签"
-                  description="点击上方“生成标签”，系统会根据文章内容给出建议标签。"
+                  message="点击上方“生成标签”，系统会根据文章内容给出建议标签。"
                 >
                   <template #actions>
-                    <VButton size="sm" type="primary" @click="handleRefreshTags">
+                    <VButton size="sm" color="primary" @click="handleRefreshTags">
                       生成标签
                     </VButton>
                   </template>
@@ -539,6 +541,7 @@ const handleOpenDropdown = (visible: boolean) => {
 }
 
 const toggleDropdown = () => {
+  if (props.disabled) return
   if (!dropdownVisible.value) {
     resetForm()
     activeTab.value = 'article'

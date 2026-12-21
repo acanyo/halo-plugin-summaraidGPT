@@ -1,4 +1,5 @@
 /* Keep native actions and Halo buttons on the same workbench palette. */
+@layer halo-plugins.summaraidGPT {
 .sw-workbench .sw-button,
 .sw-workbench .sw-text-button {
   display: inline-flex;
@@ -96,4 +97,5 @@
 }
 :is(.sw-workbench, .sw-workbench-dialog) .btn-loading {
   cursor: wait;
+}
 }

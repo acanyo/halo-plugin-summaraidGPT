@@ -8,7 +8,7 @@ group 'cc.lik.pluginsummaraidgpt.ui'
 node {
     download = true
     version = '22.20.0'
-    pnpmVersion = '10.32.1'
+    pnpmVersion = '11.25.0'
 }
 
 tasks.withType(PnpmTask).configureEach {

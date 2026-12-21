@@ -153,9 +153,9 @@ const htmlToPlainText = (html: string) => {
     <div
       role="button"
       tabindex="0"
-      class=":uno: group grid min-h-[210px] place-items-center rounded-lg border border-dashed border-slate-300 bg-slate-50/70 px-6 py-8 text-center transition-all hover:border-blue-400 hover:bg-blue-50/50"
+      class=":uno: group grid min-h-[210px] place-items-center rounded-lg border border-dashed border-border-strong bg-surface-subtle px-6 py-8 text-center transition-all hover:border-primary hover:bg-primary-soft"
       :class="{
-        ':uno: border-blue-500 bg-blue-50 shadow-[0_0_0_3px_rgba(59,130,246,0.12)]': dragging,
+        ':uno: border-primary bg-primary-soft ring-2 ring-primary/20': dragging,
       }"
       @click="triggerFileInput"
       @keydown.enter.prevent="triggerFileInput"
@@ -167,14 +167,14 @@ const htmlToPlainText = (html: string) => {
     >
       <div class=":uno: flex flex-col items-center gap-3">
         <div
-          class=":uno: grid h-12 w-12 place-items-center rounded-lg border border-blue-100 bg-white text-blue-600 shadow-sm transition-transform group-hover:-translate-y-0.5"
+          class=":uno: grid h-12 w-12 place-items-center rounded-lg border border-border bg-surface text-primary-strong shadow-sm transition-transform group-hover:-translate-y-0.5"
         >
           <RiUploadCloud2Line class=":uno: h-6 w-6" />
         </div>
         <div>
-          <p class=":uno: m-0 text-sm font-semibold text-slate-900">上传文件</p>
-          <p class=":uno: m-0 mt-1 text-xs text-slate-500">.md / .markdown / .txt / .html / .htm</p>
-          <p class=":uno: m-0 mt-2 text-xs font-medium text-blue-600">
+          <p class=":uno: m-0 text-sm font-semibold text-foreground">上传文件</p>
+          <p class=":uno: m-0 mt-1 text-xs text-foreground-muted">.md / .markdown / .txt / .html / .htm</p>
+          <p class=":uno: m-0 mt-2 text-xs font-medium text-primary-strong">
             {{ fileCountText }}
           </p>
         </div>
@@ -192,10 +192,10 @@ const htmlToPlainText = (html: string) => {
 
     <div v-if="form.files.length > 0" class=":uno: grid gap-2">
       <div class=":uno: flex items-center justify-between gap-3">
-        <span class=":uno: text-xs font-medium text-slate-500">待导入文件</span>
+        <span class=":uno: text-xs font-medium text-foreground-muted">待导入文件</span>
         <button
           type="button"
-          class=":uno: rounded-md border-0 bg-transparent px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+          class=":uno: rounded-md border-0 bg-transparent px-2 py-1 text-xs text-foreground-muted hover:bg-surface-muted hover:text-foreground"
           @click="clearFiles"
         >
           清空
@@ -206,23 +206,23 @@ const htmlToPlainText = (html: string) => {
         <div
           v-for="file in form.files"
           :key="file.id"
-          class=":uno: grid grid-cols-[36px_minmax(0,1fr)_max-content] items-center gap-3 rounded-lg border border-[#edf0f5] bg-white px-3 py-2"
+          class=":uno: grid grid-cols-[36px_minmax(0,1fr)_max-content] items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2"
         >
-          <div class=":uno: grid h-9 w-9 place-items-center rounded-md bg-blue-50 text-blue-600">
+          <div class=":uno: grid h-9 w-9 place-items-center rounded-md bg-primary-soft text-primary-strong">
             <RiFileTextLine class=":uno: h-4.5 w-4.5" />
           </div>
           <div class=":uno: min-w-0">
-            <p class=":uno: m-0 truncate text-sm font-medium text-slate-900">
+            <p class=":uno: m-0 truncate text-sm font-medium text-foreground">
               {{ file.title }}
             </p>
-            <p class=":uno: m-0 mt-0.5 truncate text-xs text-slate-500">
+            <p class=":uno: m-0 mt-0.5 truncate text-xs text-foreground-muted">
               {{ file.fileName }} · {{ file.mode === 'RICH_TEXT' ? '富文本' : 'Markdown' }} ·
               {{ fileMetaText(file) }}
             </p>
           </div>
           <button
             type="button"
-            class=":uno: grid h-7 w-7 place-items-center rounded-md border-0 bg-transparent text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            class=":uno: grid h-7 w-7 place-items-center rounded-md border-0 bg-transparent text-foreground-subtle hover:bg-surface-muted hover:text-foreground"
             @click="removeFile(file.id)"
           >
             <RiCloseLine class=":uno: h-4 w-4" />

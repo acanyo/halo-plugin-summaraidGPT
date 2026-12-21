@@ -169,12 +169,12 @@ const messageAlignClass = (role?: string) =>
 
 const messageBubbleClass = (role?: string, error?: boolean) => {
   if (error) {
-    return ':uno: border border-red-200 bg-red-50 text-red-700'
+    return ':uno: border border-danger/30 bg-danger-soft text-danger-strong'
   }
   if (role === 'assistant') {
     return ':uno: border border-[var(--sw-border)] bg-[var(--sw-bg)] text-[var(--sw-text)] shadow-sm'
   }
-  return ':uno: bg-blue-600 text-white'
+  return ':uno: bg-primary text-primary-foreground'
 }
 
 const sourceTitle = (source: RagSourceReference) => source.title || source.id
@@ -236,7 +236,7 @@ onMounted(fetchConversations)
   <WorkbenchSectionHeader title="会话记录" description="回顾访客的问题、回答与引用，了解内容被如何使用。">
     <template #actions>
       <VSpace>
-        <VButton type="secondary" :loading="loadingConversations" @click="refreshAll">
+        <VButton color="secondary" :loading="loadingConversations" @click="refreshAll">
           <template #icon>
             <IconRefreshLine class="h-full w-full" />
           </template>
@@ -295,12 +295,12 @@ onMounted(fetchConversations)
                   <VStatusDot
                     v-if="isConversationDeleting(conversation)"
                     v-tooltip="'删除中'"
-                    state="warning"
+                    color="warning"
                     text="删除中"
                   />
                   <VStatusDot
                     v-else
-                    state="success"
+                    color="success"
                     :text="`${conversation.status?.messageCount || 0} 条`"
                   />
                 </template>
@@ -386,7 +386,7 @@ onMounted(fetchConversations)
               "
               v-permission="[RAG_MANAGE_PERMISSION]"
               size="sm"
-              type="danger"
+              color="danger"
               :disabled="deleting"
               @click="deleteConversation(activeConversation)"
             >
@@ -490,13 +490,15 @@ onMounted(fetchConversations)
 </template>
 
 <style scoped>
-.conversation-entity-list :deep(.entity-start) {
-  min-width: 0;
-  width: 100%;
-}
+@layer halo-plugins.summaraidGPT {
+  .conversation-entity-list :deep(.entity-start) {
+    min-width: 0;
+    width: 100%;
+  }
 
-.conversation-entity-list :deep(.entity-end) {
-  gap: 16px;
-  row-gap: 6px;
+  .conversation-entity-list :deep(.entity-end) {
+    gap: 16px;
+    row-gap: 6px;
+  }
 }
 </style>

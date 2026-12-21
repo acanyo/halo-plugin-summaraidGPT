@@ -1,4 +1,5 @@
 /* Adapt existing Halo primitives inside this workbench without changing the host Console. */
+@layer halo-plugins.summaraidGPT {
 .sw-workbench .card-wrapper {
   background: var(--sw-bg);
   border: 1px solid var(--sw-border);
@@ -42,7 +43,7 @@
 .sw-workbench :where(input, select, textarea):focus,
 .sw-workbench-dialog :where(input, select, textarea):focus {
   border-color: var(--sw-muted);
-  --tw-ring-color: transparent;
+  --summaraid-ring-color: transparent;
 }
 .sw-workbench :where(input[type='checkbox'], input[type='radio']),
 .sw-workbench-dialog :where(input[type='checkbox'], input[type='radio']) {
@@ -66,4 +67,5 @@
 .sw-workbench-dialog .modal-footer {
   border-color: var(--sw-border);
   background: var(--sw-bg);
+}
 }

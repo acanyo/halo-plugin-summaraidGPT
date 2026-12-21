@@ -6,8 +6,8 @@ plugins {
 group 'com.handsome.summary.packages'
 
 node {
-    version = '20.20.1'
-    pnpmVersion = '10.22.0'
+    version = '22.20.0'
+    pnpmVersion = '11.25.0'
     download = true
 }
 

@@ -1,3 +1,4 @@
+@layer halo-plugins.summaraidGPT {
 .mc-manager {
   min-width: 0;
 }
@@ -886,4 +887,5 @@
   .mc-tools-toolbar {
     gap: 12px;
   }
+}
 }

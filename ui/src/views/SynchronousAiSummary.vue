@@ -21,7 +21,7 @@ const summaryUpdated = computed(() => {
 <template>
   <VEntityField v-if="summaryUpdated" v-tooltip="'智阅AI摘要同步成功'">
     <template #description>
-      <StreamlineAiEditRobot class=":uno: cursor-pointer text-sm" />
+      <StreamlineAiEditRobot data-summaraid-ui class=":uno: cursor-pointer text-sm" />
     </template>
   </VEntityField>
 </template>

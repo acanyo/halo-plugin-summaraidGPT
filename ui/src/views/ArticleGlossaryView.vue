@@ -144,30 +144,32 @@ const canGenerate = computed(() => hasUiPermission('plugin:summaraidGPT:glossary
 </template>
 
 <style scoped>
-.sw-glossary-note {
-  padding: 20px 24px 0;
-  color: var(--sw-muted);
-  font-size: 13px;
-}
-.sw-glossary-terms {
-  margin: 0;
-  padding: 8px 24px 28px;
-}
-.sw-glossary-terms > div {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--sw-border, #e4e8eb);
-}
-.sw-glossary-terms dt {
-  display: inline;
-  font-size: 17px;
-  font-weight: 650;
-  text-decoration: underline dotted #5b8a91;
-  text-underline-offset: 6px;
-}
-.sw-glossary-terms dd {
-  margin: 12px 0 0;
-  max-width: 66ch;
-  line-height: 1.85;
-  color: var(--sw-muted);
+@layer halo-plugins.summaraidGPT {
+  .sw-glossary-note {
+    padding: 20px 24px 0;
+    color: var(--sw-muted);
+    font-size: 13px;
+  }
+  .sw-glossary-terms {
+    margin: 0;
+    padding: 8px 24px 28px;
+  }
+  .sw-glossary-terms > div {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--sw-border);
+  }
+  .sw-glossary-terms dt {
+    display: inline;
+    font-size: 17px;
+    font-weight: 650;
+    text-decoration: underline dotted var(--sw-accent);
+    text-underline-offset: 6px;
+  }
+  .sw-glossary-terms dd {
+    margin: 12px 0 0;
+    max-width: 66ch;
+    line-height: 1.85;
+    color: var(--sw-muted);
+  }
 }
 </style>
