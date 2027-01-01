@@ -1383,7 +1383,7 @@ onBeforeUnmount(() => {
     <WorkbenchSectionHeader title="知识库" description="导入站点内容，构建可检索、可引用的知识。">
       <template #actions>
         <VSpace>
-          <VButton color="secondary" :loading="loadingKnowledgeBases" @click="refreshAll">
+          <VButton color="neutral" :loading="loadingKnowledgeBases" @click="refreshAll">
             <template #icon>
               <IconRefreshLine class="h-full w-full" />
             </template>
@@ -1392,7 +1392,8 @@ onBeforeUnmount(() => {
           <VButton
             v-if="canManageRag"
             v-permission="[RAG_MANAGE_PERMISSION]"
-            color="secondary"
+            color="neutral"
+            variant="solid"
             @click="openKnowledgeBaseModal()"
           >
             <template #icon>
@@ -1432,7 +1433,8 @@ onBeforeUnmount(() => {
             <VButton
               v-if="canManageRag"
               v-permission="[RAG_MANAGE_PERMISSION]"
-              color="secondary"
+              color="neutral"
+              variant="solid"
               @click="openKnowledgeBaseModal()"
             >
               <template #icon>
@@ -1536,7 +1538,7 @@ onBeforeUnmount(() => {
       class="sw-knowledge-detail-header :uno: flex items-center justify-between gap-4 border-b border-[var(--sw-border)] max-[720px]:flex-col max-[720px]:items-start"
     >
       <div class=":uno: flex min-w-0 items-center gap-3">
-        <VButton size="sm" color="secondary" @click="backToKnowledgeBases">
+        <VButton size="sm" color="neutral" @click="backToKnowledgeBases">
           <template #icon>
             <RiArrowLeftLine class="h-full w-full" />
           </template>
@@ -1552,7 +1554,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <VSpace class=":uno: flex-wrap justify-end max-[720px]:justify-start">
+      <VSpace wrap class=":uno: justify-end max-[720px]:justify-start">
         <VButton size="sm" @click="showSearchPanel = !showSearchPanel">
           <template #icon>
             <RiSearchLine class="h-full w-full" />
@@ -1595,7 +1597,7 @@ onBeforeUnmount(() => {
         <VButton
           v-if="canManageRag"
           v-permission="[RAG_MANAGE_PERMISSION]"
-          color="secondary"
+          color="neutral"
           @click="openDocumentModal()"
         >
           <template #icon>
@@ -1724,7 +1726,7 @@ onBeforeUnmount(() => {
               >
                 <VButton
                   size="sm"
-                  color="secondary"
+                  color="neutral"
                   :loading="forceStoppingIndex"
                   :disabled="forceRebuildingIndex"
                   @click="forceStopIndexTask"
@@ -1919,7 +1921,7 @@ onBeforeUnmount(() => {
             />
             <VSpace>
               <VButton color="primary" :loading="asking" @click="runAsk">提问</VButton>
-              <VButton v-if="asking" color="secondary" @click="stopAsk">停止</VButton>
+              <VButton v-if="asking" color="neutral" @click="stopAsk">停止</VButton>
             </VSpace>
             <div
               v-if="askStreamError"

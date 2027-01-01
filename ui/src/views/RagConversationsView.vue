@@ -236,7 +236,7 @@ onMounted(fetchConversations)
   <WorkbenchSectionHeader title="会话记录" description="回顾访客的问题、回答与引用，了解内容被如何使用。">
     <template #actions>
       <VSpace>
-        <VButton color="secondary" :loading="loadingConversations" @click="refreshAll">
+        <VButton color="neutral" :loading="loadingConversations" @click="refreshAll">
           <template #icon>
             <IconRefreshLine class="h-full w-full" />
           </template>

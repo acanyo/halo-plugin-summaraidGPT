@@ -454,9 +454,9 @@ onMounted(loadPets)
 <template>
   <WorkbenchSectionHeader title="前台助手" description="管理助手形象，为访客提供一个随时可以提问的入口。">
     <template #actions>
-      <VSpace>
+      <VSpace wrap>
         <RouterLink v-if="hasUiPermission('system:plugins:view')" :to="workbenchLocation('settings', { group: 'assistant' })" class="sw-button">助手设置</RouterLink>
-        <VButton color="secondary" :loading="loading" @click="loadPets()">
+        <VButton color="neutral" :loading="loading" @click="loadPets()">
           <template #icon>
             <IconRefreshLine class="h-full w-full" />
           </template>
@@ -465,7 +465,7 @@ onMounted(loadPets)
         <VButton
           v-if="canManagePets"
           v-permission="[PETS_MANAGE_PERMISSION]"
-          color="secondary"
+          color="neutral"
           @click="openPetdexCatalog"
         >
           <template #icon>
@@ -476,7 +476,7 @@ onMounted(loadPets)
         <VButton
           v-if="canManagePets"
           v-permission="[PETS_MANAGE_PERMISSION]"
-          color="secondary"
+          color="neutral"
           @click="openPetModal()"
         >
           <template #icon>
@@ -831,7 +831,7 @@ onMounted(loadPets)
                 <VButton
                   v-permission="[PETS_MANAGE_PERMISSION]"
                   size="sm"
-                  color="secondary"
+                  color="neutral"
                   :loading="importingCatalogPet === pet.slug"
                   @click="importCatalogPet(pet)"
                 >

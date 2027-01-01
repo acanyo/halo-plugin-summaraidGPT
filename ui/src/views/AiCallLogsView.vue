@@ -289,7 +289,7 @@ onMounted(loadLogs)
           </template>
           清空日志
         </VButton>
-        <VButton color="secondary" :loading="loading" @click="loadLogs()">
+        <VButton color="neutral" :loading="loading" @click="loadLogs()">
           <template #icon>
             <IconRefreshLine class="h-full w-full" />
           </template>
