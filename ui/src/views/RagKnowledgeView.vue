@@ -1129,9 +1129,9 @@ const statusInfo = (state?: string) => {
     case 'ERROR':
       return { color: 'danger' as const, text: '错误' }
     case 'EMPTY':
-      return { color: 'default' as const, text: '空索引' }
+      return { color: 'neutral' as const, text: '空索引' }
     default:
-      return { color: 'default' as const, text: '待索引' }
+      return { color: 'neutral' as const, text: '待索引' }
   }
 }
 
@@ -1392,8 +1392,7 @@ onBeforeUnmount(() => {
           <VButton
             v-if="canManageRag"
             v-permission="[RAG_MANAGE_PERMISSION]"
-            color="neutral"
-            variant="solid"
+            color="primary"
             @click="openKnowledgeBaseModal()"
           >
             <template #icon>
@@ -1433,8 +1432,7 @@ onBeforeUnmount(() => {
             <VButton
               v-if="canManageRag"
               v-permission="[RAG_MANAGE_PERMISSION]"
-              color="neutral"
-              variant="solid"
+              color="primary"
               @click="openKnowledgeBaseModal()"
             >
               <template #icon>
@@ -1445,7 +1443,7 @@ onBeforeUnmount(() => {
           </template>
         </VEmpty>
 
-        <VEntityContainer v-else class="kb-list :uno: overflow-hidden">
+        <VEntityContainer v-else class="kb-list" :class="':uno: overflow-hidden'">
           <VEntity
             v-for="knowledgeBase in knowledgeBases"
             :key="knowledgeBase.metadata.name"
@@ -1535,7 +1533,8 @@ onBeforeUnmount(() => {
 
   <template v-else>
     <div
-      class="sw-knowledge-detail-header :uno: flex items-center justify-between gap-4 border-b border-[var(--sw-border)] max-[720px]:flex-col max-[720px]:items-start"
+      class="sw-knowledge-detail-header"
+      :class="':uno: flex items-center justify-between gap-4 border-b border-[var(--sw-border)] max-[720px]:flex-col max-[720px]:items-start'"
     >
       <div class=":uno: flex min-w-0 items-center gap-3">
         <VButton size="sm" color="neutral" @click="backToKnowledgeBases">
@@ -1554,7 +1553,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <VSpace wrap class=":uno: justify-end max-[720px]:justify-start">
+      <VSpace wrap justify="end" class=":uno: max-[720px]:justify-start">
         <VButton size="sm" @click="showSearchPanel = !showSearchPanel">
           <template #icon>
             <RiSearchLine class="h-full w-full" />
@@ -1597,7 +1596,8 @@ onBeforeUnmount(() => {
         <VButton
           v-if="canManageRag"
           v-permission="[RAG_MANAGE_PERMISSION]"
-          color="neutral"
+          size="sm"
+          color="primary"
           @click="openDocumentModal()"
         >
           <template #icon>
@@ -1608,7 +1608,7 @@ onBeforeUnmount(() => {
       </VSpace>
     </div>
 
-    <div class="sw-knowledge-detail-body :uno: flex flex-col gap-4">
+    <div class="sw-knowledge-detail-body" :class="':uno: flex flex-col gap-4'">
       <VLoading v-if="loadingDocuments || loadingStats" />
 
       <template v-else-if="activeKnowledgeBase">
@@ -1722,7 +1722,8 @@ onBeforeUnmount(() => {
               <VSpace
                 v-if="canManageRag"
                 v-permission="[RAG_MANAGE_PERMISSION]"
-                class=":uno: flex-wrap justify-end"
+                wrap
+                justify="end"
               >
                 <VButton
                   size="sm"
@@ -1778,7 +1779,8 @@ onBeforeUnmount(() => {
           </div>
           <div class=":uno: grid gap-3 p-4">
             <div
-              class="panel-form-row :uno: grid grid-cols-[minmax(0,1fr)_8.5rem_max-content] items-end gap-2.5 max-[720px]:grid-cols-1"
+              class="panel-form-row"
+              :class="':uno: grid grid-cols-[minmax(0,1fr)_8.5rem_max-content] items-end gap-2.5 max-[720px]:grid-cols-1'"
             >
               <FormKit
                 v-model="searchQuery"
@@ -1980,7 +1982,7 @@ onBeforeUnmount(() => {
             class=":uno: py-8"
           />
 
-          <VEntityContainer v-else class="document-list :uno: overflow-hidden">
+          <VEntityContainer v-else class="document-list" :class="':uno: overflow-hidden'">
             <VEntity
               v-for="document in pagedDocuments"
               :key="document.metadata.name"
@@ -1997,7 +1999,7 @@ onBeforeUnmount(() => {
                   <template #extra>
                     <VStatusDot
                       v-if="!document.metadata.deletionTimestamp"
-                      :color="document.spec?.enabled !== false ? 'success' : 'default'"
+                      :color="document.spec?.enabled !== false ? 'success' : 'neutral'"
                       :text="document.spec?.enabled !== false ? '启用' : '禁用'"
                     />
                     <VStatusDot v-else v-tooltip="'删除中'" color="warning" text="删除中" />
@@ -2094,7 +2096,7 @@ onBeforeUnmount(() => {
     :title="editingKnowledgeBase ? '编辑知识库' : '新建知识库'"
     :width="480"
   >
-    <div class="form-stack :uno: flex w-full min-w-0 flex-col gap-4">
+    <div class="form-stack" :class="':uno: flex w-full min-w-0 flex-col gap-4'">
       <FormKit
         v-model="knowledgeBaseForm.name"
         type="text"
@@ -2139,7 +2141,7 @@ onBeforeUnmount(() => {
     :title="editingDocument ? '编辑知识库条目' : '新建知识库条目'"
     :width="650"
   >
-    <div class="form-stack :uno: flex w-full min-w-0 flex-col gap-4">
+    <div class="form-stack" :class="':uno: flex w-full min-w-0 flex-col gap-4'">
       <FormKit
         v-model="documentForm.title"
         type="text"
@@ -2283,7 +2285,8 @@ onBeforeUnmount(() => {
 
         <div
           v-if="importSourceType !== 'TEXT'"
-          class="panel-form-row :uno: grid w-full grid-cols-[minmax(0,42rem)_max-content] items-end justify-start gap-2.5 max-[720px]:grid-cols-1"
+          class="panel-form-row"
+          :class="':uno: grid w-full grid-cols-[minmax(0,42rem)_max-content] items-end justify-start gap-2.5 max-[720px]:grid-cols-1'"
         >
           <FormKit
             v-model="importKeyword"
@@ -2327,7 +2330,8 @@ onBeforeUnmount(() => {
           <VEmpty v-else-if="importableFilteredPosts.length === 0" title="暂无可导入文章" />
           <VEntityContainer
             v-else
-            class="post-list :uno: max-h-[420px] overflow-auto rounded-lg border border-[var(--sw-border)]"
+            class="post-list"
+            :class="':uno: max-h-[420px] overflow-auto rounded-lg border border-[var(--sw-border)]'"
           >
             <VEntity>
               <template #start>
@@ -2335,7 +2339,8 @@ onBeforeUnmount(() => {
                   class=":uno: grid w-[min(38rem,60vw)] min-w-0 grid-cols-[44px_minmax(0,1fr)] items-center gap-3 max-[1080px]:w-[min(100%,60vw)] max-[720px]:w-full"
                 >
                   <label
-                    class="selection-checkbox :uno: inline-flex h-9 w-9 items-center justify-center"
+                    class="selection-checkbox"
+                    :class="':uno: inline-flex h-9 w-9 items-center justify-center'"
                   >
                     <input
                       :checked="allVisiblePostsSelected"
@@ -2368,7 +2373,8 @@ onBeforeUnmount(() => {
                   class=":uno: grid w-[min(38rem,60vw)] min-w-0 grid-cols-[44px_minmax(0,1fr)] items-center gap-3 max-[1080px]:w-[min(100%,60vw)] max-[720px]:w-full"
                 >
                   <label
-                    class="selection-checkbox :uno: inline-flex h-9 w-9 items-center justify-center"
+                    class="selection-checkbox"
+                    :class="':uno: inline-flex h-9 w-9 items-center justify-center'"
                   >
                     <input
                       :checked="selectedImportableSet.has(post.postName)"
@@ -2394,7 +2400,7 @@ onBeforeUnmount(() => {
               <template #end>
                 <VEntityField>
                   <template #description>
-                    <VTag :color="post.imported ? 'success' : 'default'">
+                    <VTag :color="post.imported ? 'success' : 'neutral'">
                       {{ post.imported ? '已导入' : '未导入' }}
                     </VTag>
                   </template>
@@ -2427,7 +2433,8 @@ onBeforeUnmount(() => {
           />
           <VEntityContainer
             v-else
-            class="post-list :uno: max-h-[420px] overflow-auto rounded-lg border border-[var(--sw-border)]"
+            class="post-list"
+            :class="':uno: max-h-[420px] overflow-auto rounded-lg border border-[var(--sw-border)]'"
           >
             <VEntity>
               <template #start>
@@ -2435,7 +2442,8 @@ onBeforeUnmount(() => {
                   class=":uno: grid w-[min(38rem,60vw)] min-w-0 grid-cols-[44px_minmax(0,1fr)] items-center gap-3 max-[1080px]:w-[min(100%,60vw)] max-[720px]:w-full"
                 >
                   <label
-                    class="selection-checkbox :uno: inline-flex h-9 w-9 items-center justify-center"
+                    class="selection-checkbox"
+                    :class="':uno: inline-flex h-9 w-9 items-center justify-center'"
                   >
                     <input
                       :checked="allVisibleDocsmeDocumentsSelected"
@@ -2468,7 +2476,8 @@ onBeforeUnmount(() => {
                   class=":uno: grid w-[min(38rem,60vw)] min-w-0 grid-cols-[44px_minmax(0,1fr)] items-center gap-3 max-[1080px]:w-[min(100%,60vw)] max-[720px]:w-full"
                 >
                   <label
-                    class="selection-checkbox :uno: inline-flex h-9 w-9 items-center justify-center"
+                    class="selection-checkbox"
+                    :class="':uno: inline-flex h-9 w-9 items-center justify-center'"
                   >
                     <input
                       :checked="selectedDocsmeDocumentSet.has(document.docName)"
@@ -2497,7 +2506,7 @@ onBeforeUnmount(() => {
               <template #end>
                 <VEntityField>
                   <template #description>
-                    <VTag :color="document.imported ? 'success' : 'default'">
+                    <VTag :color="document.imported ? 'success' : 'neutral'">
                       {{ document.imported ? '已导入' : '未导入' }}
                     </VTag>
                   </template>
@@ -2550,19 +2559,19 @@ onBeforeUnmount(() => {
 @layer halo-plugins.summaraidGPT {
   .kb-list :deep(.entity-start),
   .document-list :deep(.entity-start) {
-    min-width: 0;
-    width: 100%;
+    min-width: 0 !important;
+    width: 100% !important;
   }
 
   .kb-list :deep(.entity-end),
   .document-list :deep(.entity-end) {
-    gap: 18px;
-    row-gap: 6px;
+    gap: 18px !important;
+    row-gap: 6px !important;
   }
 
   .kb-list :deep(.entity-field-wrapper),
   .document-list :deep(.entity-field-wrapper) {
-    max-width: none;
+    max-width: none !important;
   }
 
   .panel-form-row :deep(.formkit-outer),
@@ -2595,13 +2604,13 @@ onBeforeUnmount(() => {
   }
 
   .post-list :deep(.entity-start) {
-    min-width: 0;
-    width: 100%;
+    min-width: 0 !important;
+    width: 100% !important;
   }
 
   .post-list :deep(.entity-end) {
-    gap: 14px;
-    row-gap: 6px;
+    gap: 14px !important;
+    row-gap: 6px !important;
   }
 
   .selection-checkbox input {
@@ -2609,7 +2618,7 @@ onBeforeUnmount(() => {
     height: 18px;
     margin: 0;
     cursor: pointer;
-    accent-color: var(--sw-text);
+    accent-color: var(--ui-color-primary);
   }
 
   @media (max-width: 720px) {
@@ -2617,8 +2626,8 @@ onBeforeUnmount(() => {
     .document-list :deep(.entity-start),
     .kb-list :deep(.entity-end),
     .document-list :deep(.entity-end) {
-      flex-wrap: wrap;
-      justify-content: flex-start;
+      flex-wrap: wrap !important;
+      justify-content: flex-start !important;
     }
   }
 }

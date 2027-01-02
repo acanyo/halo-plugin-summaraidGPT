@@ -278,7 +278,6 @@ onMounted(loadLogs)
         <VButton
           v-if="canManageLogs"
           v-permission="[AI_CALL_LOGS_MANAGE_PERMISSION]"
-          size="sm"
           color="danger"
           :loading="clearing"
           :disabled="loading || clearing || total === 0"
@@ -299,7 +298,7 @@ onMounted(loadLogs)
     </template>
   </WorkbenchSectionHeader>
 
-  <div class="sw-module-body :uno: flex flex-col gap-4">
+  <div class="sw-module-body" :class="':uno: flex flex-col gap-4'">
     <VCard
       v-if="latestError"
       :body-class="[':uno: flex gap-3 bg-danger-soft px-4 py-3.5 text-danger-strong']"
@@ -328,7 +327,7 @@ onMounted(loadLogs)
             <span>平均 {{ formatDuration(averageDuration) }}</span>
           </div>
 
-          <VSpace spacing="lg" class=":uno: flex-wrap justify-end max-[900px]:justify-start">
+          <VSpace spacing="lg" wrap justify="end" class=":uno: max-[900px]:justify-start">
             <FilterCleanButton v-if="hasFilters" @click="resetFilters" />
             <FilterDropdown
               v-model="filters.operation"
@@ -352,7 +351,7 @@ onMounted(loadLogs)
         message="触发摘要、标签、RAG 索引或问答后会在这里记录调用诊断信息"
       />
 
-      <VEntityContainer v-else class="log-entity-list :uno: overflow-hidden">
+      <VEntityContainer v-else class="log-entity-list" :class="':uno: overflow-hidden'">
         <VEntity
           v-for="log in logs"
           :key="log.metadata.name"
@@ -498,19 +497,19 @@ onMounted(loadLogs)
 @layer halo-plugins.summaraidGPT {
   .log-entity-list :deep(.entity-start-wrapper),
   .log-entity-list :deep(.entity-end-wrapper) {
-    vertical-align: top;
+    vertical-align: top !important;
   }
 
   .log-entity-list :deep(.entity-end) {
-    gap: 16px;
-    row-gap: 6px;
+    gap: 16px !important;
+    row-gap: 6px !important;
   }
 
   @media (max-width: 560px) {
     .log-entity-list :deep(.entity-start),
     .log-entity-list :deep(.entity-end) {
-      flex-wrap: wrap;
-      justify-content: flex-start;
+      flex-wrap: wrap !important;
+      justify-content: flex-start !important;
     }
   }
 }

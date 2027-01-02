@@ -99,7 +99,7 @@
         {{ resultText }}
         <span
           v-if="loading"
-          class="sw-bubble-cursor :uno: ml-0.5 inline-block h-[1em] w-px align-text-bottom bg-current"
+          :class="['sw-bubble-cursor', ':uno: ml-0.5 inline-block h-[1em] w-px align-text-bottom bg-current']"
         ></span>
       </div>
     </div>
@@ -120,10 +120,10 @@
       class=":uno: sticky bottom-0 flex justify-end gap-2 bg-gradient-to-b from-transparent to-[var(--ui-color-surface-elevated)] pt-1 backdrop-blur"
       :class="!resultText ? ':uno: opacity-72' : ''"
     >
-      <VButton size="sm" color="secondary" :disabled="!resultText" @click="copyResult">
+      <VButton size="sm" color="neutral" :disabled="!resultText" @click="copyResult">
         复制
       </VButton>
-      <VButton size="sm" color="secondary" :disabled="!resultText" @click="insertAfter">
+      <VButton size="sm" color="neutral" :disabled="!resultText" @click="insertAfter">
         插到后面
       </VButton>
       <VButton size="sm" color="primary" :disabled="!resultText" @click="replaceSelection">

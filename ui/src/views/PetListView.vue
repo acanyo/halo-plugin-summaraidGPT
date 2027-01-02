@@ -476,7 +476,7 @@ onMounted(loadPets)
         <VButton
           v-if="canManagePets"
           v-permission="[PETS_MANAGE_PERMISSION]"
-          color="neutral"
+          color="primary"
           @click="openPetModal()"
         >
           <template #icon>
@@ -488,7 +488,7 @@ onMounted(loadPets)
     </template>
   </WorkbenchSectionHeader>
 
-  <div class="sw-module-body :uno: grid gap-4">
+  <div class="sw-module-body" :class="':uno: grid gap-4'">
     <VCard
       v-if="canManagePets"
       v-permission="[PETS_MANAGE_PERMISSION]"
@@ -496,7 +496,8 @@ onMounted(loadPets)
       :body-class="[':uno: !p-0']"
     >
       <div
-        class="pet-import-compact :uno: grid grid-cols-[minmax(150px,220px)_minmax(0,1fr)_max-content] items-center gap-3 px-3.5 py-3 max-[860px]:grid-cols-1"
+        class="pet-import-compact"
+        :class="':uno: grid grid-cols-[minmax(150px,220px)_minmax(0,1fr)_max-content] items-center gap-3 px-3.5 py-3 max-[860px]:grid-cols-1'"
       >
         <div class=":uno: grid min-w-0 gap-0.5">
           <strong class=":uno: text-[13px] font-bold leading-snug text-[var(--sw-text)]">
@@ -545,7 +546,7 @@ onMounted(loadPets)
         "
       />
 
-      <VEntityContainer v-else class="pet-list :uno: overflow-hidden">
+      <VEntityContainer v-else class="pet-list" :class="':uno: overflow-hidden'">
         <VEntity
           v-for="pet in pagedPets"
           :key="pet.metadata.name"
@@ -678,7 +679,7 @@ onMounted(loadPets)
     :title="editingPet ? '编辑宠物' : '手动添加宠物'"
     :width="680"
   >
-    <div class="pet-form-stack :uno: grid w-full min-w-0 gap-3">
+    <div class="pet-form-stack" :class="':uno: grid w-full min-w-0 gap-3'">
       <section class=":uno: grid gap-3 rounded-lg border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3.5">
         <div class=":uno: text-[13px] font-bold leading-tight text-[var(--sw-text)]">基础信息</div>
         <div class=":uno: grid w-full min-w-0 grid-cols-1 gap-3">
@@ -788,7 +789,7 @@ onMounted(loadPets)
         title="没有匹配的宠物"
         message="换一个关键词或类型试试"
       />
-      <VEntityContainer v-else class="catalog-list :uno: max-h-[560px] overflow-y-auto">
+      <VEntityContainer v-else class="catalog-list" :class="':uno: max-h-[560px] overflow-y-auto'">
         <VEntity v-for="pet in pagedPetdexCatalog" :key="pet.slug">
           <template #start>
             <div
@@ -879,18 +880,18 @@ onMounted(loadPets)
   }
 
   .pet-list :deep(.entity-start) {
-    min-width: 0;
-    flex: 1 1 auto;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
   }
 
   .pet-list :deep(.entity-end) {
-    flex: 0 0 auto;
-    gap: 16px;
-    row-gap: 6px;
+    flex: 0 0 auto !important;
+    gap: 16px !important;
+    row-gap: 6px !important;
   }
 
   .pet-list :deep(.entity-field-wrapper) {
-    max-width: none;
+    max-width: none !important;
   }
 
   .pet-form-stack > * {
@@ -912,21 +913,21 @@ onMounted(loadPets)
   }
 
   .catalog-list :deep(.entity-end) {
-    gap: 12px;
-    row-gap: 6px;
+    gap: 12px !important;
+    row-gap: 6px !important;
   }
 
   .catalog-list :deep(.entity-start) {
-    min-width: 0;
-    width: 100%;
+    min-width: 0 !important;
+    width: 100% !important;
   }
 
   @media (max-width: 640px) {
     .pet-list :deep(.entity-start),
     .pet-list :deep(.entity-end) {
-      width: 100%;
-      flex-wrap: wrap;
-      justify-content: flex-start;
+      width: 100% !important;
+      flex-wrap: wrap !important;
+      justify-content: flex-start !important;
     }
   }
 }

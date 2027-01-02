@@ -343,11 +343,12 @@ const checkPostName = () => {
     >
       <button
         v-tooltip="title"
-        :class="{
-          'bg-surface-selected text-foreground': isActive,
-          'text-foreground-muted hover:text-foreground hover:bg-surface-hover': !isActive,
-        }"
-        class=":uno: inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border-none bg-transparent p-1.5 transition-colors duration-200 disabled:cursor-not-allowed disabled:text-foreground-subtle disabled:hover:bg-transparent"
+        :class="
+          isActive
+            ? ':uno: bg-surface-selected text-foreground'
+            : ':uno: bg-transparent text-foreground-muted hover:text-foreground hover:bg-surface-hover'
+        "
+        class=":uno: inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border-none p-1.5 transition-colors duration-200 disabled:cursor-not-allowed disabled:text-foreground-subtle disabled:hover:bg-transparent"
         :disabled="disabled"
         @click="toggleDropdown"
       >
@@ -379,7 +380,7 @@ const checkPostName = () => {
                 <VButton
                   v-if="!loading && tags.length > 0"
                   size="xs"
-                  color="secondary"
+                  color="neutral"
                   @click="handleSelectAll"
                 >
                   {{ isAllSelected ? '取消全选' : '全选' }}
@@ -387,7 +388,7 @@ const checkPostName = () => {
                 <VButton
                   v-if="!loading && tags.length > 0"
                   size="xs"
-                  color="secondary"
+                  color="neutral"
                   @click="handleRefresh"
                 >
                   <template #icon>

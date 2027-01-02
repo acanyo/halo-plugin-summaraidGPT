@@ -46,6 +46,7 @@
   min-width: 0;
   width: 100%;
   height: 35px;
+  padding: 0;
   border: 0;
   outline: none;
   background: transparent;
@@ -186,9 +187,10 @@
   gap: 7px;
 }
 .sw-reading-preview-actions .sw-button {
-  min-height: 34px;
-  font-size: 11px;
-  padding: 7px 11px;
+  min-height: var(--ui-control-height-sm, 1.75rem);
+  padding: 0 var(--ui-control-padding-x-sm, 0.625rem);
+  font-size: var(--ui-control-font-size-sm, 0.75rem);
+  line-height: var(--ui-control-line-height-sm, 1rem);
 }
 .sw-reading-state {
   display: flex;

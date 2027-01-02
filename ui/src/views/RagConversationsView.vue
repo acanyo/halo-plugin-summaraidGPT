@@ -492,13 +492,13 @@ onMounted(fetchConversations)
 <style scoped>
 @layer halo-plugins.summaraidGPT {
   .conversation-entity-list :deep(.entity-start) {
-    min-width: 0;
-    width: 100%;
+    min-width: 0 !important;
+    width: 100% !important;
   }
 
   .conversation-entity-list :deep(.entity-end) {
-    gap: 16px;
-    row-gap: 6px;
+    gap: 16px !important;
+    row-gap: 6px !important;
   }
 }
 </style>

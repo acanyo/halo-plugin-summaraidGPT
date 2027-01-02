@@ -241,14 +241,14 @@
                   <VButton
                     v-if="!tagLoading && tags.length > 0"
                     size="sm"
-                    color="secondary"
+                    color="neutral"
                     @click="handleSelectAll"
                   >
                     {{ isAllSelected ? '取消全选' : '全选' }}
                   </VButton>
                   <VButton
                     size="sm"
-                    color="secondary"
+                    color="neutral"
                     :loading="tagLoading"
                     @click="handleRefreshTags"
                   >
